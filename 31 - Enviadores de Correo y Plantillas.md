@@ -165,6 +165,26 @@ export async function sendGmail(to: string, subject: string, text: string) {
 > Gmail personal tiene envío limitado (~500/día) y no es para productos con usuarios:
 > para SaaS serio usa un proveedor de la tabla o tu SMTP propio (nota 35).
 
+**La vía $0 que mejor llega a bandeja para uso personal/prototipo: Gmail SMTP directo.**
+Al salir autenticado como *tu* cuenta, Gmail firma DKIM con `d=gmail.com` y pasa
+SPF/DMARC alineado → bandeja de entrada, no spam. Requiere: (1) 2FA activado en tu
+cuenta de Google y (2) una **contraseña de aplicación** de 16 caracteres
+(myaccount.google.com/apppasswords). Con el snippet `sendGmail` de arriba,
+mapea tu `.env` así (mismos nombres que ya usas):
+
+```env
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+LOGIN=tu-correo@gmail.com
+SMTP_KEY=tu-contraseña-de-aplicacion-de-16-caracteres
+MAIL_FROM=tu-correo@gmail.com
+```
+
+> [!note] Resend en modo test (sin dominio verificado)
+> Con el plan gratis puedes enviar **solo a tu propio correo** desde
+> `onboarding@resend.dev` creando antes tu API key en resend.com.
+> Perfecto para probar en serio; para enviar a cualquiera necesitas dominio autenticado.
+
 ### Brevo por SMTP (LOGIN + SMTP_KEY, *no* `accessToken`)
 Brevo usa **dos credenciales distintas** según la vía:
 - **SMTP** (`smtp-relay.brevo.com`): usuario = tu **LOGIN** de Brevo (`...@smtp-brevo.com`) y contraseña = tu **SMTP_KEY**. Nada de `accessToken` (eso es OAuth2 de Gmail, no Brevo).
