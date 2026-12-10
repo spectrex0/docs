@@ -93,6 +93,12 @@ tu API sin escribir el cliente HTTP a mano.
 | 26 | [Proyecto Guiado Capstone](<26 - Proyecto Guiado Capstone.md>) | SaaS de facturas multi-tenant en 6 hitos verificables |
 | 27 | [Git y Flujo Pro](<27 - Git y Flujo Pro.md>) | Worktrees, rebase, bisect, conventional commits y plantilla de PR |
 | 28 | [Integraciones y Webhooks](<28 - Integraciones y Webhooks.md>) | HMAC saliente, receptor idempotente, API keys hasheadas y rotación |
+| 29 | [Pasarelas de Pago](<29 - Pasarelas de Pago.md>) | Stripe Checkout + webhook HMAC, PaymentIntents, MercadoPago/PayPal de un vistazo |
+| 30 | [Verificacion por Codigo y Token](<30 - Verificacion por Codigo y Token.md>) | OTP por email, magic links, TOTP 2FA y códigos de respaldo hasheados |
+| 31 | [Enviadores de Correo y Plantillas](<31 - Enviadores de Correo y Plantillas.md>) | Resend/Brevo/SMTP, plantillas seguras y DNS SPF/DKIM/DMARC |
+| 32 | [Integraciones SaaS y APIs Externas](<32 - Integraciones SaaS y APIs Externas.md>) | Cliente HTTP resiliente, OAuth client-credentials, SMS/WhatsApp y n8n |
+| 33 | [Busqueda Mapas Storage y Analytics](<33 - Busqueda Mapas Storage y Analytics.md>) | Meilisearch, Nominatim/Leaflet, storage S3/MinIO y analytics self-hosted |
+| 34 | [IA en tu Stack](<34 - IA en tu Stack.md>) | OpenAI/Anthropic/Groq por fetch, streaming SSE, Ollama local $0 y guardarraíles |
 | 15 | [Arquitectura y Patrones Avanzados](<15 - Arquitectura y Patrones Avanzados.md>) | Capas finas, cursor pagination, soft delete, multi-tenancy |
 | 16 | [Auth Avanzada y Autorizacion](<16 - Auth Avanzada y Autorizacion.md>) | RBAC, refresh tokens con rotación, reset seguro, anti-IDOR |
 | 17 | [Rendimiento y Escalado](<17 - Rendimiento y Escalado.md>) | Índices ESR, `select`, caché-aside, pools y pruebas de carga |
@@ -164,7 +170,13 @@ enlaces Markdown del repo funcionan igual que los wikilinks.
 ├── 25 - Testing Avanzado y Calidad.md
 ├── 26 - Proyecto Guiado Capstone.md
 ├── 27 - Git y Flujo Pro.md
-└── 28 - Integraciones y Webhooks.md
+├── 28 - Integraciones y Webhooks.md
+├── 29 - Pasarelas de Pago.md
+├── 30 - Verificacion por Codigo y Token.md
+├── 31 - Enviadores de Correo y Plantillas.md
+├── 32 - Integraciones SaaS y APIs Externas.md
+├── 33 - Busqueda Mapas Storage y Analytics.md
+└── 34 - IA en tu Stack.md
 ├── 15 - Arquitectura y Patrones Avanzados.md
 ├── 16 - Auth Avanzada y Autorizacion.md
 ├── 17 - Rendimiento y Escalado.md
