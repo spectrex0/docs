@@ -1,0 +1,149 @@
+# TOKYO BLUE DEVSTACK
+
+![Bun](https://img.shields.io/badge/Runtime-Bun-000000?style=flat-square)
+![TypeScript](https://img.shields.io/badge/Language-TypeScript-3178c6?style=flat-square)
+![Elysia](https://img.shields.io/badge/Backend-Elysia.js-5b3df5?style=flat-square)
+![MongoDB](https://img.shields.io/badge/DB-MongoDB-47a248?style=flat-square)
+![Prisma](https://img.shields.io/badge/ORM-Prisma-2d3748?style=flat-square)
+![React](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-61dafb?style=flat-square)
+
+> Guía completa **backend + frontend** con un solo stack: **Bun + TypeScript +
+> Elysia.js + MongoDB + Prisma**, del “hola mundo” a producción a **$0**
+> (con la lista de servicios gratuitos sin tarjeta incluida).
+> Escrita en español, con comandos, trucos, integraciones y ejemplos que corren.
+
+Este repo es la copia navegable en GitHub de la sección
+**`15-BACKEND-FRONTEND`** de la bóveda Obsidian *TOKYO BLUE OPS*
+(los wikilinks `[[…]]` de Obsidian están convertidos a enlaces Markdown para GitHub).
+
+---
+
+## 📑 Contenido
+
+- [El stack de un vistazo](#-el-stack-de-un-vistazo)
+- [Ruta de aprendizaje](#-ruta-de-aprendizaje)
+- [Quickstart $0 (sin tarjeta)](#-quickstart-0-sin-tarjeta)
+- [Cómo usarlo en Obsidian](#️-cómo-usarlo-en-obsidian)
+- [Estructura del repo](#-estructura-del-repo)
+- [Decisiones del stack](#-decisiones-del-stack)
+
+---
+
+## 🧱 El stack de un vistazo
+
+```mermaid
+flowchart LR
+    subgraph FE["Frontend · Vite + React + TS"]
+        UI["Componentes / Tailwind"]
+        RQ["TanStack Query"]
+    end
+    subgraph BE["Backend · Elysia sobre Bun"]
+        API["Rutas + guards + plugins"]
+        JWT["JWT / cookies httpOnly"]
+    end
+    subgraph DATA["Datos"]
+        PR["Prisma Client"]
+        MG[("MongoDB")]
+    end
+    SH["packages/shared<br/>Zod schemas + tipos"]
+    UI --> RQ
+    RQ -->|Eden Treaty tipado| API
+    API --> PR --> MG
+    API -.valida con.-> SH
+    RQ -.mismos schemas.-> SH
+    JWT -.protege.-> API
+```
+
+La idea central: **un runtime (Bun)**, **un lenguaje (TypeScript)** y
+**contratos compartidos (Zod + Eden Treaty)** — el front importa el tipo de
+tu API sin escribir el cliente HTTP a mano.
+
+---
+
+## 🗺️ Ruta de aprendizaje
+
+| # | Nota | Qué dominas |
+|---|---|---|
+| 00 | [MOC Backend Frontend](<00 - MOC Backend Frontend.md>) | Mapa completo, diagrama del sistema y decisiones |
+| 01 | [Bun Runtime](<01 - Bun Runtime.md>) | Instalar, correr, paquetes, `--hot`, test, binario único, workspaces |
+| 02 | [TypeScript Esencial](<02 - TypeScript Esencial.md>) | `strict` sin dolor, genéricos útiles, `satisfies`, tipos desde Zod |
+| 03 | [Elysia.js Backend](<03 - Elysia.js Backend.md>) | Rutas, plugins, auth JWT/cookies, WebSocket, uploads, tests sin red |
+| 04 | [MongoDB y Prisma](<04 - MongoDB y Prisma.md>) | Schema correcto para Mongo, límites reales de Prisma, índices, seed |
+| 05 | [Frontend React Vite TS](<05 - Frontend React Vite TS.md>) | Vite + Tailwind v4 + shadcn/ui + TanStack Query contra Eden |
+| 06 | [Full-Stack Elysia Eden Prisma](<06 - Full-Stack Elysia Eden Prisma.md>) | Monorepo `apps/api` + `apps/web` + `packages/shared`, Docker y deploy |
+| 07 | [Trucos y Comandos](<07 - Trucos y Comandos.md>) | Cheat sheets: bun, prisma, mongosh, docker, backups |
+| 08 | [Errores Comunes y Debug](<08 - Errores Comunes y Debug.md>) | Síntoma → causa → arreglo |
+| 09 | [Testing](<09 - Testing.md>) | Unitarios, integración con `app.handle`, DB de test, Playwright |
+| 10 | [Despliegue y DevOps](<10 - Despliegue y DevOps.md>) | Caddy + HTTPS, CI en GitHub Actions, env validado, backups |
+| 11 | [Seguridad y Produccion](<11 - Seguridad y Produccion.md>) | Rate-limit, headers, cookies seguras, checklist de hardening |
+| 12 | [Expo Mobile y Reusar el Stack](<12 - Expo Mobile y Reusar el Stack.md>) | Mismo back/schemas en React Native: Eden + SecureStore + Metro |
+| 13 | [Servicios Gratis sin Tarjeta](<13 - Servicios Gratis sin Tarjeta.md>) | **Todo a $0:** Atlas M0, Pages, Tunnel, Resend… y qué evitar |
+| 14 | [Mongo Avanzado Jobs y Observabilidad](<14 - Mongo Avanzado Jobs y Observabilidad.md>) | Agregaciones, transacciones, colas/cron, logs y layout tmux dev |
+
+---
+
+## 💸 Quickstart $0 (sin tarjeta)
+
+El stack entero puede correr y publicarse **gratis** (detalle completo en la nota [13](<13 - Servicios Gratis sin Tarjeta.md>)):
+
+1. **Datos:** MongoDB Atlas **M0** (512 MB gratis, sin tarjeta) o Mongo local con Docker.
+2. **Front:** `dist/` de Vite en **Cloudflare Pages** (gratis).
+3. **API:** binario `bun build --compile` en tu laptop/VPS + **Cloudflare Tunnel** (HTTPS público sin abrir puertos ni pagar VPS).
+4. **Extras gratis:** email con Resend, errores con Sentry (free), monitoreo con UptimeRobot, cron con Cloudflare/GitHub Actions.
+
+> ⚠️ Los free tiers cambian: verifica límites y si piden tarjeta **el día que te registres**.
+> Evita al empezar: Fly.io, Railway, Oracle y las nubes grandes (piden tarjeta de verificación).
+
+---
+
+## 🗂️ Cómo usarlo en Obsidian
+
+Este repo *es* la sección `15-BACKEND-FRONTEND` de la bóveda. Para tenerla en tu Obsidian:
+
+```bash
+cd ~/Documents/"Obsidian Vault"
+git clone https://github.com/spectrex0/tokyo-blue-devstack.git 15-BACKEND-FRONTEND
+```
+
+O ábrelo como bóveda independiente (`Open folder as vault`) si prefieres tener
+la guía de desarrollo separada de tus notas de pentesting. En Obsidian los
+enlaces Markdown del repo funcionan igual que los wikilinks.
+
+---
+
+## 🗂️ Estructura del repo
+
+```
+.
+├── README.md                                      ← este archivo
+├── 00 - MOC Backend Frontend.md                   ← mapa + ruta de aprendizaje
+├── 01 - Bun Runtime.md
+├── 02 - TypeScript Esencial.md
+├── 03 - Elysia.js Backend.md
+├── 04 - MongoDB y Prisma.md
+├── 05 - Frontend React Vite TS.md
+├── 06 - Full-Stack Elysia Eden Prisma.md
+├── 07 - Trucos y Comandos.md
+├── 08 - Errores Comunes y Debug.md
+├── 09 - Testing.md
+├── 10 - Despliegue y DevOps.md
+├── 11 - Seguridad y Produccion.md
+├── 12 - Expo Mobile y Reusar el Stack.md
+├── 13 - Servicios Gratis sin Tarjeta.md
+└── 14 - Mongo Avanzado Jobs y Observabilidad.md
+```
+
+## 🧩 Decisiones del stack
+
+| Necesidad | Por defecto en esta guía | Alternativa |
+|---|---|---|
+| Runtime backend | Bun (`Bun.serve` bajo Elysia) | Node (solo si un paquete nativo lo exige) |
+| Framework API | Elysia + Eden Treaty | Hono (más minimal, sin Treaty) |
+| ORM / datos | Prisma + MongoDB | Mongoose (modelos flexibles, hooks por documento) |
+| Validación | Zod compartido front↔back | `t` de Elysia (TypeBox) solo en el back |
+| Frontend web | Vite + React + TS + Tailwind v4 | Next.js si necesitas SSR/SEO |
+| Auth | JWT en cookie httpOnly | Better Auth (self-hosted, $0) |
+
+---
+
+Hecho para construir rápido, sin pagar nada para empezar. 🔵
