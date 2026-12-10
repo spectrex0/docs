@@ -77,4 +77,115 @@ Sin estos tres registros, Gmail manda a spam aunque el contenido sea perfecto.
 - Cola con backoff exponencial para correos no urgentes (ver colas en [14 - Mongo Avanzado Jobs y Observabilidad](<14 - Mongo Avanzado Jobs y Observabilidad.md>)).
 - Guarda en DB el envío (plantilla, destinatario, estado) — cuando un usuario dice “no me llegó”, tú tienes evidencia.
 
+## Más proveedores (comparativa rápida)
+| Proveedor | Cómo se usa | Free / costo al arrancar | ¿Tarjeta? | Ideal para |
+|---|---|---|---|---|
+| **Resend** | API/SDK | Free tier (~3k/mes) | No (los precios cambian: verifica) | Transaccional moderno, DX excelente |
+| **Brevo** | API + SMTP | Free diario (300/día aprox.) | No | Transaccional + marketing en uno |
+| **SendGrid** | API/SMTP | Free limitado por día | Revisa al registrarte | Volumen + estadísticas |
+| **Mailgun** | API/SMTP | Trial | Revisa al registrarte | Routing entrante (rutas a tu app) |
+| **Postmark** | API/SMTP | Trial, luego por volumen | Revisa al registrarte | Entregabilidad premium |
+| **Amazon SES** | API/SMTP | Muy barato por correo | Sí (cuenta AWS) | Volumen grande a costo mínimo |
+| **Gmail SMTP** | SMTP + App Password | Tu cuenta (límite bajo, uso personal) | N/A | Prototipos y avisos personales |
+| **Tu SMTP propio** | Postfix/Docker ([35 - SMTP Propio y Relay a Cualquier Dominio](<35 - SMTP Propio y Relay a Cualquier Dominio.md>)) | $0 software (tu servidor) | N/A | Volumen/control total con IP limpia |
+
+> [!warning] Precios y tarjetas
+> Los tiers gratuitos **cambian sin aviso**: confirma en la página de pricing
+> el día del registro qué incluye el plan free y si pide tarjeta. El detalle
+> $0 completo está en [13 - Servicios Gratis sin Tarjeta](<13 - Servicios Gratis sin Tarjeta.md>).
+
+### Brevo por API (fetch directo)
+```ts
+await fetch("https://api.brevo.com/v3/smtp/email", {
+  method: "POST",
+  headers: { "api-key": process.env.BREVO_API_KEY!, "content-type": "application/json" },
+  body: JSON.stringify({
+    sender: { email: "no-reply@tudominio.com", name: "TOKYO BLUE" },
+    to: [{ email: to }], subject, textContent: text, htmlContent: html,
+  }),
+})
+```
+
+### SendGrid por API
+```ts
+await fetch("https://api.sendgrid.com/v3/mail/send", {
+  method: "POST",
+  headers: { Authorization: `Bearer ${process.env.SENDGRID_API_KEY}`, "content-type": "application/json" },
+  body: JSON.stringify({
+    personalizations: [{ to: [{ email: to }] }],
+    from: { email: "no-reply@tudominio.com" },
+    subject, content: [{ type: "text/plain", value: text }],
+  }),
+})
+```
+
+### Amazon SES por SDK v2
+```bash
+bun add @aws-sdk/client-sesv2
+```
+```ts
+import { SESv2Client, SendEmailCommand } from "@aws-sdk/client-sesv2"
+const ses = new SESv2Client({ region: process.env.AWS_REGION ?? "us-east-1" })
+await ses.send(new SendEmailCommand({
+  FromEmailAddress: "no-reply@tudominio.com",
+  Destination: { ToAddresses: [to] },
+  Content: { Simple: { Subject: { Data: subject }, Body: { Text: { Data: text } } } },
+}))
+```
+
+### Gmail SMTP con App Password (personal/prototipo, no SaaS)
+Requiere 2FA en la cuenta + **contraseña de aplicación** (Google Account → Seguridad → Contraseñas de aplicación).
+```ts
+import nodemailer from "nodemailer"
+const t = nodemailer.createTransport({
+  host: "smtp.gmail.com", port: 587, secure: false,
+  auth: { user: process.env.GMAIL_USER!, pass: process.env.GMAIL_APP_PASSWORD! },
+})
+await t.sendMail({ from: process.env.GMAIL_USER, to, subject, text })
+```
+> [!caution] Límites y normas
+> Gmail personal tiene envío limitado (~500/día) y no es para productos con usuarios:
+> para SaaS serio usa un proveedor de la tabla o tu SMTP propio (nota 35).
+
+## Trucos de código y entregabilidad
+
+### Adjuntos e imágenes inline (Nodemailer)
+```ts
+await transport.sendMail({
+  from, to, subject, text,
+  attachments: [
+    { filename: "factura.pdf", path: "./factura.pdf" },                  // desde disco
+    { filename: "logo.png", content: logoBuffer, cid: "logo@tokyo" },    // inline por CID
+  ],
+  html: `<p>Hola</p><img src="cid:logo@tokyo" alt="logo">`,
+})
+```
+
+### Headers que suman (List-Unsubscribe de 1 clic, Reply-To útil, Message-ID)
+```ts
+await transport.sendMail({
+  from, to, subject, text,
+  replyTo: "soporte@tudominio.com",
+  headers: {
+    "List-Unsubscribe": `<${process.env.WEB_URL}/unsubscribe?token=${token}>, <mailto:bajas@tudominio.com>`,
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+    "Message-ID": `<${crypto.randomUUID()}@tudominio.com>`,
+  },
+})
+```
+En Resend el equivalente va en `headers: { "List-Unsubscribe": "..." }` del payload.
+
+### Registros DNS de ejemplo (pégalos desde el panel de tu proveedor)
+| Registro | Ejemplo (ajusta el `include:` a tu proveedor) |
+|---|---|
+| SPF (TXT en la raíz) | `v=spf1 include:_spf.google.com ~all` |
+| DKIM | selector que te da el proveedor: CNAME `selector._domainkey` → destino del panel (Resend/Brevo lo generan) |
+| DMARC (`_dmarc.tudominio.com` TXT) | `v=DMARC1; p=quarantine; rua=mailto:dmarc@tudominio.com; adkim=s; aspf=s; fo=1` |
+| MX | `10 mail.tudominio.com.` si también *recibes* correo en el dominio |
+
+- **Subdominio de envío separado** (`mail.tudominio.com` o el que dé el proveedor):
+  aisla tu reputación transaccional de la de marketing.
+- **Alineación:** el `From:` debe salir del mismo dominio que firma DKIM y declara SPF.
+- Prueba final siempre: envíate uno a Gmail/Outlook y abre “Mostrar original” → busca `SPF: PASS`, `DKIM: PASS`, `DMARC: PASS`.
+
 Siguiente → [32 - Integraciones SaaS y APIs Externas](<32 - Integraciones SaaS y APIs Externas.md>)
