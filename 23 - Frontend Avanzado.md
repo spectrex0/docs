@@ -25,16 +25,34 @@ const query = useInfiniteQuery({
 ```
 ```tsx
 // Optimistic update: pinta el cambio ANTES de que responda el server
+import { useMutation, useQueryClient, type InfiniteData } from "@tanstack/react-query"
+
+interface Post { id: string; title: string }
+interface PostsPage { items: Post[]; nextCursor: string | null }
+
 const qc = useQueryClient()
 const mut = useMutation({
-  mutationFn: (title: string) => api.posts.post({ title }),
-  onMutate: async (title) => {
+  mutationFn: async (title: string) => {
+    const { data, error } = await api.posts.post({ title })
+    if (error) throw new Error(error.value.message)
+    return data
+  },
+  onMutate: async (title: string) => {
     await qc.cancelQueries({ queryKey: ["posts"] })
-    const prev = qc.getQueryData(["posts"])
-    qc.setQueryData(["posts"], (old: any) => /* inserta temporal al frente */ old)
+    const prev = qc.getQueryData<InfiniteData<PostsPage>>(["posts"])
+    const temp: Post = { id: `temp-${Date.now()}`, title }
+    qc.setQueryData<InfiniteData<PostsPage>>(["posts"], (old) => {
+      if (!old) return old
+      return {
+        ...old,
+        pages: old.pages.map((page, i) => (i === 0 ? { ...page, items: [temp, ...page.items] } : page)),
+      }
+    })
     return { prev }
   },
-  onError: (_e, _v, ctx) => qc.setQueryData(["posts"], ctx?.prev),   // rollback
+  onError: (_error, _vars, ctx) => {
+    if (ctx?.prev) qc.setQueryData(["posts"], ctx.prev)   // rollback (ctx tipado por inferencia)
+  },
   onSettled: () => qc.invalidateQueries({ queryKey: ["posts"] }),
 })
 ```

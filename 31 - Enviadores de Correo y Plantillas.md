@@ -37,11 +37,16 @@ bun add -d @types/nodemailer
 ```
 ```ts
 import nodemailer from "nodemailer"
-const transport = nodemailer.createTransport({
-  host: process.env.SMTP_HOST, port: Number(process.env.SMTP_PORT ?? 587),
-  auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-})
-await transport.sendMail({ from: "no-reply@tudominio.com", to, subject, text, html })
+
+export async function sendMailSmtp(to: string, subject: string, text: string, html?: string) {
+  const transport = nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port: Number(process.env.SMTP_PORT ?? 587),
+    secure: false,
+    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+  })
+  await transport.sendMail({ from: "no-reply@tudominio.com", to, subject, text, html })
+}
 ```
 En Bun, Nodemailer funciona; para colas de alto volumen ajústale pool (`pool: true`).
 
@@ -96,27 +101,33 @@ Sin estos tres registros, Gmail manda a spam aunque el contenido sea perfecto.
 
 ### Brevo por API (fetch directo)
 ```ts
-await fetch("https://api.brevo.com/v3/smtp/email", {
-  method: "POST",
-  headers: { "api-key": process.env.BREVO_API_KEY!, "content-type": "application/json" },
-  body: JSON.stringify({
-    sender: { email: "no-reply@tudominio.com", name: "TOKYO BLUE" },
-    to: [{ email: to }], subject, textContent: text, htmlContent: html,
-  }),
-})
+export async function sendBrevo(to: string, subject: string, text: string, html?: string) {
+  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: { "api-key": process.env.BREVO_API_KEY!, "content-type": "application/json" },
+    body: JSON.stringify({
+      sender: { email: "no-reply@tudominio.com", name: "TOKYO BLUE" },
+      to: [{ email: to }], subject, textContent: text, htmlContent: html,
+    }),
+  })
+  if (!res.ok) throw new Error(`brevo ${res.status}: ${await res.text()}`)
+}
 ```
 
 ### SendGrid por API
 ```ts
-await fetch("https://api.sendgrid.com/v3/mail/send", {
-  method: "POST",
-  headers: { Authorization: `Bearer ${process.env.SENDGRID_API_KEY}`, "content-type": "application/json" },
-  body: JSON.stringify({
-    personalizations: [{ to: [{ email: to }] }],
-    from: { email: "no-reply@tudominio.com" },
-    subject, content: [{ type: "text/plain", value: text }],
-  }),
-})
+export async function sendSendGrid(to: string, subject: string, text: string) {
+  const res = await fetch("https://api.sendgrid.com/v3/mail/send", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.SENDGRID_API_KEY}`, "content-type": "application/json" },
+    body: JSON.stringify({
+      personalizations: [{ to: [{ email: to }] }],
+      from: { email: "no-reply@tudominio.com" },
+      subject, content: [{ type: "text/plain", value: text }],
+    }),
+  })
+  if (!res.ok) throw new Error(`sendgrid ${res.status}: ${await res.text()}`)
+}
 ```
 
 ### Amazon SES por SDK v2
@@ -125,23 +136,30 @@ bun add @aws-sdk/client-sesv2
 ```
 ```ts
 import { SESv2Client, SendEmailCommand } from "@aws-sdk/client-sesv2"
+
 const ses = new SESv2Client({ region: process.env.AWS_REGION ?? "us-east-1" })
-await ses.send(new SendEmailCommand({
-  FromEmailAddress: "no-reply@tudominio.com",
-  Destination: { ToAddresses: [to] },
-  Content: { Simple: { Subject: { Data: subject }, Body: { Text: { Data: text } } } },
-}))
+
+export async function sendSes(to: string, subject: string, text: string) {
+  await ses.send(new SendEmailCommand({
+    FromEmailAddress: "no-reply@tudominio.com",
+    Destination: { ToAddresses: [to] },
+    Content: { Simple: { Subject: { Data: subject }, Body: { Text: { Data: text } } } },
+  }))
+}
 ```
 
 ### Gmail SMTP con App Password (personal/prototipo, no SaaS)
 Requiere 2FA en la cuenta + **contraseña de aplicación** (Google Account → Seguridad → Contraseñas de aplicación).
 ```ts
 import nodemailer from "nodemailer"
-const t = nodemailer.createTransport({
-  host: "smtp.gmail.com", port: 587, secure: false,
-  auth: { user: process.env.GMAIL_USER!, pass: process.env.GMAIL_APP_PASSWORD! },
-})
-await t.sendMail({ from: process.env.GMAIL_USER, to, subject, text })
+
+export async function sendGmail(to: string, subject: string, text: string) {
+  const transport = nodemailer.createTransport({
+    host: "smtp.gmail.com", port: 587, secure: false,
+    auth: { user: process.env.GMAIL_USER!, pass: process.env.GMAIL_APP_PASSWORD! },
+  })
+  await transport.sendMail({ from: process.env.GMAIL_USER, to, subject, text })
+}
 ```
 > [!caution] Límites y normas
 > Gmail personal tiene envío limitado (~500/día) y no es para productos con usuarios:
@@ -151,27 +169,47 @@ await t.sendMail({ from: process.env.GMAIL_USER, to, subject, text })
 
 ### Adjuntos e imágenes inline (Nodemailer)
 ```ts
-await transport.sendMail({
-  from, to, subject, text,
-  attachments: [
-    { filename: "factura.pdf", path: "./factura.pdf" },                  // desde disco
-    { filename: "logo.png", content: logoBuffer, cid: "logo@tokyo" },    // inline por CID
-  ],
-  html: `<p>Hola</p><img src="cid:logo@tokyo" alt="logo">`,
-})
+export async function sendInvoiceEmail(to: string, logoPng: Buffer) {
+  const transport = nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port: Number(process.env.SMTP_PORT ?? 587),
+    secure: false,
+    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+  })
+  await transport.sendMail({
+    from: "no-reply@tudominio.com",
+    to,
+    subject: "Tu factura",
+    text: "Adjunto tu factura.",
+    html: `<p>Hola</p><img src="cid:logo@tokyo" alt="logo">`,
+    attachments: [
+      { filename: "factura.pdf", path: "./factura.pdf" },              // desde disco
+      { filename: "logo.png", content: logoPng, cid: "logo@tokyo" },   // inline por CID
+    ],
+  })
+}
 ```
 
 ### Headers que suman (List-Unsubscribe de 1 clic, Reply-To útil, Message-ID)
 ```ts
-await transport.sendMail({
-  from, to, subject, text,
-  replyTo: "soporte@tudominio.com",
-  headers: {
-    "List-Unsubscribe": `<${process.env.WEB_URL}/unsubscribe?token=${token}>, <mailto:bajas@tudominio.com>`,
-    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-    "Message-ID": `<${crypto.randomUUID()}@tudominio.com>`,
-  },
-})
+export async function sendWithHeaders(to: string, subject: string, text: string, unsubscribeToken: string) {
+  const transport = nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port: Number(process.env.SMTP_PORT ?? 587),
+    secure: false,
+    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+  })
+  await transport.sendMail({
+    from: "no-reply@tudominio.com",
+    to, subject, text,
+    replyTo: "soporte@tudominio.com",
+    headers: {
+      "List-Unsubscribe": `<${process.env.WEB_URL}/unsubscribe?token=${unsubscribeToken}>, <mailto:bajas@tudominio.com>`,
+      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+      "Message-ID": `<${crypto.randomUUID()}@tudominio.com>`,
+    },
+  })
+}
 ```
 En Resend el equivalente va en `headers: { "List-Unsubscribe": "..." }` del payload.
 

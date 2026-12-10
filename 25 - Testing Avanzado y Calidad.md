@@ -77,6 +77,7 @@ async function worker(): Promise<void> {
 await Promise.all(Array.from({ length: VUS }, () => worker()))
 const seconds = (Date.now() - t0) / 1000
 console.log({ seconds, ok, fail, rps: Math.round((ok + fail) / seconds) })
+export {}
 ```
 ```bash
 bun run load/smoke.ts

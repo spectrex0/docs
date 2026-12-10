@@ -40,15 +40,19 @@ import { createHmac, timingSafeEqual } from "node:crypto"
 .post("/webhooks/stripe", async ({ request, set }) => {
   const raw = await request.text()                  // ¡body CRUDO, no parseado!
   const sigHeader = request.headers.get("stripe-signature") ?? ""
-  const received = new Bun.CryptoHasher("sha256")
-    .update(`${parseStripeTs(sigHeader)}.${raw}`)
-    .update("", "") // (placeholder para claridad; el cálculo real va abajo)
-  return handleStripeWebhook(raw, sigHeader)
+  const result = await handleStripeWebhook(raw, sigHeader)
+  if (!result.ok && result.status) set.status = result.status
+  return result
 })
 
-function handleStripeWebhook(raw: string, header: string) {
-  const parts = Object.fromEntries(header.split(",").map((p) => p.split("=")))
-  const ts = parts.t; const v1 = parts.v1
+interface StripeWebhookResult { ok: boolean; status?: number }
+
+async function handleStripeWebhook(raw: string, header: string): Promise<StripeWebhookResult> {
+  const parts: Record<string, string> = Object.fromEntries(
+    header.split(",").map((p) => p.split("=") as [string, string]),
+  )
+  const ts = parts.t
+  const v1 = parts.v1
   if (!ts || !v1 || Math.abs(Date.now() / 1000 - Number(ts)) > 300)
     return { status: 401, ok: false }
   const expected = createHmac("sha256", process.env.STRIPE_WEBHOOK_SECRET!)
@@ -57,14 +61,16 @@ function handleStripeWebhook(raw: string, header: string) {
   if (a.length !== b.length || !timingSafeEqual(a, b))
     return { status: 401, ok: false }
 
-  const event = JSON.parse(raw)
+  const event = JSON.parse(raw) as {
+    type?: string
+    data?: { object?: { metadata?: { orderRef?: string } } }
+  }
   if (event.type === "checkout.session.completed") {
     // marca la orden como pagada por metadata.orderRef — IDEMPOTENTE (webhooks llegan 2+ veces)
-    await markOrderPaid(event.data.object.metadata.orderRef)
+    await markOrderPaid(event.data?.object?.metadata?.orderRef ?? "")
   }
   return { ok: true }
 }
-function parseStripeTs(h: string) { return h.split(",")[0]?.split("=")[1] ?? "" }
 ```
 > [!warning] En Elysia el SDK hace esto por ti (`stripe.webhooks.constructEvent(raw, sig, secret)`),
 > pero entender el HMAC a mano te salva cuando el SDK no está. Úsalo con body crudo siempre.

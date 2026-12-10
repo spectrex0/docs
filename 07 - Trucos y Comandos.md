@@ -57,6 +57,8 @@ mongosh "mongodb://u:p@localhost:27017/db?authSource=admin"
 ## Consultas rápidas (TypeScript/Prisma; mongosh solo para inspeccionar)
 ```ts
 // db = tu PrismaClient singleton (ver [[04 - MongoDB y Prisma]])
+import { db } from "./lib/db"
+
 await db.user.findMany({ take: 5 })
 await db.user.findUnique({ where: { email: "a@b.com" } })
 await db.user.count()
