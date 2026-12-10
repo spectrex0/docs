@@ -165,6 +165,36 @@ export async function sendGmail(to: string, subject: string, text: string) {
 > Gmail personal tiene envío limitado (~500/día) y no es para productos con usuarios:
 > para SaaS serio usa un proveedor de la tabla o tu SMTP propio (nota 35).
 
+### Brevo por SMTP (LOGIN + SMTP_KEY, *no* `accessToken`)
+Brevo usa **dos credenciales distintas** según la vía:
+- **SMTP** (`smtp-relay.brevo.com`): usuario = tu **LOGIN** de Brevo (`...@smtp-brevo.com`) y contraseña = tu **SMTP_KEY**. Nada de `accessToken` (eso es OAuth2 de Gmail, no Brevo).
+- **API HTTP**: tu **API key** en el header `api-key` (el snippet `sendBrevo` de arriba). No mezcles una con la otra.
+
+```bash
+bun add nodemailer
+bun add -d @types/nodemailer
+```
+```ts
+import nodemailer from "nodemailer"
+// En Bun, .env se carga solo: no necesitas dotenv.
+
+export async function sendMailBrevoSmtp(to: string, subject: string, text: string, html?: string) {
+  const transport = nodemailer.createTransport({
+    host: process.env.SMTP_HOST ?? "smtp-relay.brevo.com",
+    port: Number(process.env.SMTP_PORT ?? 587),
+    secure: false,
+    auth: { user: process.env.LOGIN, pass: process.env.SMTP_KEY },
+  })
+  await transport.sendMail({
+    from: process.env.MAIL_FROM ?? "no-reply@tudominio.com",  // remitente verificado en Brevo
+    to, subject, text, html,
+  })
+}
+```
+> [!warning] Remitente verificado y secretos
+> El `from` debe ser un remitente/dominio verificado en tu panel de Brevo o el envío es rechazado.
+> Si pegaste tus claves en un chat, repo o captura: **revócalas y regenera ambas** (API key y SMTP key) en Brevo antes de seguir.
+
 ## Trucos de código y entregabilidad
 
 ### Adjuntos e imágenes inline (Nodemailer)
