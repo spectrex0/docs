@@ -15,7 +15,7 @@ bun init | bun create <template> <dir>
 bun add <pkg>            bun add -d <pkg>     # prod / dev
 bun remove <pkg>         bun update
 bun install              bun pm ls            # árbol
-bunx <bin>               # npx rápido, sin instalar
+bunx <bin>               # ejecutable efímero, sin instalar
 bun run <script>         bun run dev
 bun --hot src/index.ts   # Elysia con hot-reload
 bun test                 # tests (bun:test)
