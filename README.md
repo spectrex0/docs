@@ -100,6 +100,9 @@ tu API sin escribir el cliente HTTP a mano.
 | 33 | [Busqueda Mapas Storage y Analytics](<33 - Busqueda Mapas Storage y Analytics.md>) | Meilisearch, Nominatim/Leaflet, storage S3/MinIO y analytics self-hosted |
 | 34 | [IA en tu Stack](<34 - IA en tu Stack.md>) | OpenAI/Anthropic/Groq por fetch, streaming SSE, Ollama local $0 y guardarraíles |
 | 35 | [SMTP Propio y Relay a Cualquier Dominio](<35 - SMTP Propio y Relay a Cualquier Dominio.md>) | Mailpit dev, docker-mailserver, Postfix+DKIM, PTR/puerto 25 y relay listo para Gmail/Outlook |
+| 36 | [Bases desde Cero Bun TypeScript Elysia](<36 - Bases desde Cero Bun TypeScript Elysia.md>) | Instalar Bun, tsconfig desde cero a mano y primera API Elysia con smoke test |
+| 37 | [Bases Mongo Prisma y Frontend](<37 - Bases Mongo Prisma y Frontend.md>) | Docker/Mongo, Prisma a mano (schema+seed) y Vite+Tailwind desde cero |
+| 38 | [Verificacion de Base Sana](<38 - Verificacion de Base Sana.md>) | Rutina de 2 min para probar TODO el stack y fallos típicos de primer arranque |
 | 15 | [Arquitectura y Patrones Avanzados](<15 - Arquitectura y Patrones Avanzados.md>) | Capas finas, cursor pagination, soft delete, multi-tenancy |
 | 16 | [Auth Avanzada y Autorizacion](<16 - Auth Avanzada y Autorizacion.md>) | RBAC, refresh tokens con rotación, reset seguro, anti-IDOR |
 | 17 | [Rendimiento y Escalado](<17 - Rendimiento y Escalado.md>) | Índices ESR, `select`, caché-aside, pools y pruebas de carga |
@@ -178,7 +181,10 @@ enlaces Markdown del repo funcionan igual que los wikilinks.
 ├── 32 - Integraciones SaaS y APIs Externas.md
 ├── 33 - Busqueda Mapas Storage y Analytics.md
 ├── 34 - IA en tu Stack.md
-└── 35 - SMTP Propio y Relay a Cualquier Dominio.md
+├── 35 - SMTP Propio y Relay a Cualquier Dominio.md
+├── 36 - Bases desde Cero Bun TypeScript Elysia.md
+├── 37 - Bases Mongo Prisma y Frontend.md
+└── 38 - Verificacion de Base Sana.md
 ├── 15 - Arquitectura y Patrones Avanzados.md
 ├── 16 - Auth Avanzada y Autorizacion.md
 ├── 17 - Rendimiento y Escalado.md
