@@ -42,7 +42,7 @@ return { url: key }
 // Opción B (archivo grande): URL firmada para subir directo del navegador a R2
 const url = await getSignedUrl(s3, new PutObjectCommand({ Bucket: BUCKET, Key: key }), { expiresIn: 600 })
 ```
-> [!tip] Cuándo firma
+> [!tip] Cuándo firmar
 > Archivo < ~10 MB y poca frecuencia → Opción A (tu API valida tipo/tamaño).
 > Grande o frecuente → Opción B: el binario nunca toca tu servidor.
 
@@ -87,13 +87,14 @@ model FeatureFlag {
 }
 ```
 ```ts
+function bucketFor(key: string, userId: string) {
+  const hex = new Bun.CryptoHasher("sha256").update(`${key}:${userId}`).digest("hex")
+  return Number(BigInt("0x" + hex.slice(0, 8)) % 100n)
+}
 export async function isEnabled(key: string, userId?: string) {
   const flag = await db.featureFlag.findUnique({ where: { key } })
-  if (!flag?.enabled) return false
-  if (!userId) return false
-  // rollout determinista: el mismo usuario siempre cae del mismo lado
-  const bucket = Number(BigInt("0x" + simpleHash(`${key}:${userId}`).slice(0, 8)) % 100n)
-  return bucket < flag.rolloutPercent
+  if (!flag?.enabled || !userId) return false
+  return bucketFor(key, userId) < flag.rolloutPercent   // rollout determinista por usuario
 }
 ```
 Para empezar, flags en `.env` alcanzan; esta tabla es para cuando necesites encender/apagar sin redeploy.

@@ -82,6 +82,20 @@ tu API sin escribir el cliente HTTP a mano.
 | 15 | [Arquitectura y Patrones Avanzados](<15 - Arquitectura y Patrones Avanzados.md>) | Capas finas, cursor pagination, soft delete, multi-tenancy |
 | 16 | [Auth Avanzada y Autorizacion](<16 - Auth Avanzada y Autorizacion.md>) | RBAC, refresh tokens con rotación, reset seguro, anti-IDOR |
 | 17 | [Rendimiento y Escalado](<17 - Rendimiento y Escalado.md>) | Índices ESR, `select`, caché-aside, pools y pruebas de carga |
+| 18 | [CICD y Entornos](<18 - CICD y Entornos.md>) | Pipelines con caché, filtros por ruta, GHCR, entornos y rollback |
+| 19 | [Observabilidad y Operaciones](<19 - Observabilidad y Operaciones.md>) | Logs con request-id, Sentry, health/ready, métricas y apagado limpio |
+| 20 | [Producto Real Uploads Email y Versionado](<20 - Producto Real Uploads Email y Versionado.md>) | Uploads a R2/S3, email con Resend, versionado y feature flags |
+| 21 | [Sistemas Distribuidos y Resiliencia](<21 - Sistemas Distribuidos y Resiliencia.md>) | Idempotencia, backoff, circuit breaker, caché y escalado |
+| 22 | [Elysia y Bun Avanzado](<22 - Elysia y Bun Avanzado.md>) | Plugins propios, derive/resolve, WS con salas, Bun.spawn y bun:sqlite |
+| 23 | [Frontend Avanzado](<23 - Frontend Avanzado.md>) | Optimistic updates, infinite cursor, Zustand vs Query, virtualización, PWA/a11y |
+| 24 | [AppSec Practico para Devs](<24 - AppSec Practico para Devs.md>) | Inyección NoSQL, XSS, SSRF, secretos con gitleaks y checklist OWASP |
+| 25 | [Testing Avanzado y Calidad](<25 - Testing Avanzado y Calidad.md>) | Type-tests, fast-check, k6, regresión visual y axe |
+| 26 | [Proyecto Guiado Capstone](<26 - Proyecto Guiado Capstone.md>) | SaaS de facturas multi-tenant en 6 hitos verificables |
+| 27 | [Git y Flujo Pro](<27 - Git y Flujo Pro.md>) | Worktrees, rebase, bisect, conventional commits y plantilla de PR |
+| 28 | [Integraciones y Webhooks](<28 - Integraciones y Webhooks.md>) | HMAC saliente, receptor idempotente, API keys hasheadas y rotación |
+| 15 | [Arquitectura y Patrones Avanzados](<15 - Arquitectura y Patrones Avanzados.md>) | Capas finas, cursor pagination, soft delete, multi-tenancy |
+| 16 | [Auth Avanzada y Autorizacion](<16 - Auth Avanzada y Autorizacion.md>) | RBAC, refresh tokens con rotación, reset seguro, anti-IDOR |
+| 17 | [Rendimiento y Escalado](<17 - Rendimiento y Escalado.md>) | Índices ESR, `select`, caché-aside, pools y pruebas de carga |
 | 18 | [Testing Avanzado y CICD](<18 - Testing Avanzado y CICD.md>) | Factories, mocks, cobertura, Playwright POM y pipeline con caché |
 | 19 | [Observabilidad y Operaciones](<19 - Observabilidad y Operaciones.md>) | Logs con request-id, Sentry, health/ready, métricas y apagado limpio |
 | 20 | [Producto Real Uploads Email y Versionado](<20 - Producto Real Uploads Email y Versionado.md>) | Uploads a R2/S3, email con Resend, versionado y feature flags |
@@ -137,6 +151,20 @@ enlaces Markdown del repo funcionan igual que los wikilinks.
 ├── 12 - Expo Mobile y Reusar el Stack.md
 ├── 13 - Servicios Gratis sin Tarjeta.md
 ├── 14 - Mongo Avanzado Jobs y Observabilidad.md
+├── 15 - Arquitectura y Patrones Avanzados.md
+├── 16 - Auth Avanzada y Autorizacion.md
+├── 17 - Rendimiento y Escalado.md
+├── 18 - CICD y Entornos.md
+├── 19 - Observabilidad y Operaciones.md
+├── 20 - Producto Real Uploads Email y Versionado.md
+├── 21 - Sistemas Distribuidos y Resiliencia.md
+├── 22 - Elysia y Bun Avanzado.md
+├── 23 - Frontend Avanzado.md
+├── 24 - AppSec Practico para Devs.md
+├── 25 - Testing Avanzado y Calidad.md
+├── 26 - Proyecto Guiado Capstone.md
+├── 27 - Git y Flujo Pro.md
+└── 28 - Integraciones y Webhooks.md
 ├── 15 - Arquitectura y Patrones Avanzados.md
 ├── 16 - Auth Avanzada y Autorizacion.md
 ├── 17 - Rendimiento y Escalado.md

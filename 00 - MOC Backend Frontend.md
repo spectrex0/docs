@@ -50,6 +50,20 @@ flowchart LR
 | 12 | [12 - Expo Mobile y Reusar el Stack](<12 - Expo Mobile y Reusar el Stack.md>) | Mismo backend/schemas en React Native: Eden + SecureStore + Metro monorepo |
 | 13 | [13 - Servicios Gratis sin Tarjeta](<13 - Servicios Gratis sin Tarjeta.md>) | Todo el stack a $0: Atlas M0, Pages, Tunnel, Resend… y qué servicios evitar (piden tarjeta) |
 | 14 | [14 - Mongo Avanzado Jobs y Observabilidad](<14 - Mongo Avanzado Jobs y Observabilidad.md>) | Agregaciones, transacciones (con su letra pequeña), colas/cron, logs y layout tmux dev |
+| 15 | [15 - Arquitectura y Patrones Avanzados](<15 - Arquitectura y Patrones Avanzados.md>) | Capas finas, paginación por cursor, soft delete y multi-tenancy |
+| 16 | [16 - Auth Avanzada y Autorizacion](<16 - Auth Avanzada y Autorizacion.md>) | RBAC, refresh tokens con rotación, reset seguro y anti-IDOR |
+| 17 | [17 - Rendimiento y Escalado](<17 - Rendimiento y Escalado.md>) | Índices ESR, `select`, caché-aside, pools y pruebas de carga |
+| 18 | [18 - CICD y Entornos](<18 - CICD y Entornos.md>) | Pipelines con caché, filtros por ruta, GHCR, entornos y rollback |
+| 19 | [19 - Observabilidad y Operaciones](<19 - Observabilidad y Operaciones.md>) | Logs con request-id, Sentry, health/ready, métricas y apagado limpio |
+| 20 | [20 - Producto Real Uploads Email y Versionado](<20 - Producto Real Uploads Email y Versionado.md>) | Uploads a disco/R2, email con Resend, versionado y feature flags |
+| 21 | [21 - Sistemas Distribuidos y Resiliencia](<21 - Sistemas Distribuidos y Resiliencia.md>) | Idempotencia, backoff, circuit breaker, caché y escalado |
+| 22 | [22 - Elysia y Bun Avanzado](<22 - Elysia y Bun Avanzado.md>) | Plugins propios, derive/resolve, WS con salas, Bun.spawn y bun:sqlite |
+| 23 | [23 - Frontend Avanzado](<23 - Frontend Avanzado.md>) | Optimistic updates, infinite cursor, Zustand vs Query, virtualización, PWA/a11y |
+| 24 | [24 - AppSec Practico para Devs](<24 - AppSec Practico para Devs.md>) | Inyección NoSQL, XSS, SSRF, secretos con gitleaks y checklist OWASP |
+| 25 | [25 - Testing Avanzado y Calidad](<25 - Testing Avanzado y Calidad.md>) | Type-tests, fast-check, k6, regresión visual y axe |
+| 26 | [26 - Proyecto Guiado Capstone](<26 - Proyecto Guiado Capstone.md>) | SaaS de facturas multi-tenant en 6 hitos verificables |
+| 27 | [27 - Git y Flujo Pro](<27 - Git y Flujo Pro.md>) | Worktrees, rebase, bisect, conventional commits y plantilla de PR |
+| 28 | [28 - Integraciones y Webhooks](<28 - Integraciones y Webhooks.md>) | HMAC saliente, receptor idempotente, API keys hasheadas y rotación |
 | 15 | [15 - Arquitectura y Patrones Avanzados](<15 - Arquitectura y Patrones Avanzados.md>) | Capas finas, paginación por cursor, soft delete, multi-tenancy |
 | 16 | [16 - Auth Avanzada y Autorizacion](<16 - Auth Avanzada y Autorizacion.md>) | RBAC, refresh tokens con rotación, reset seguro, anti-IDOR y OAuth/Better Auth |
 | 17 | [17 - Rendimiento y Escalado](<17 - Rendimiento y Escalado.md>) | Índices ESR, `select`, caché-aside, pools y pruebas de carga |
@@ -87,4 +101,5 @@ bun test                           # tests
 - Frontend: [05 - Frontend React Vite TS](<05 - Frontend React Vite TS.md>)
 - Todo junto: [06 - Full-Stack Elysia Eden Prisma](<06 - Full-Stack Elysia Eden Prisma.md>) · [08 - Errores Comunes y Debug](<08 - Errores Comunes y Debug.md>)
 - Producción y extras: [09 - Testing](<09 - Testing.md>) · [10 - Despliegue y DevOps](<10 - Despliegue y DevOps.md>) · [11 - Seguridad y Produccion](<11 - Seguridad y Produccion.md>) · [12 - Expo Mobile y Reusar el Stack](<12 - Expo Mobile y Reusar el Stack.md>) · [13 - Servicios Gratis sin Tarjeta](<13 - Servicios Gratis sin Tarjeta.md>) · [14 - Mongo Avanzado Jobs y Observabilidad](<14 - Mongo Avanzado Jobs y Observabilidad.md>)
+- Avanzado: [15 - Arquitectura y Patrones Avanzados](<15 - Arquitectura y Patrones Avanzados.md>) · [16 - Auth Avanzada y Autorizacion](<16 - Auth Avanzada y Autorizacion.md>) · [17 - Rendimiento y Escalado](<17 - Rendimiento y Escalado.md>) · [18 - CICD y Entornos](<18 - CICD y Entornos.md>) · [19 - Observabilidad y Operaciones](<19 - Observabilidad y Operaciones.md>) · [20 - Producto Real Uploads Email y Versionado](<20 - Producto Real Uploads Email y Versionado.md>) · [21 - Sistemas Distribuidos y Resiliencia](<21 - Sistemas Distribuidos y Resiliencia.md>) · [22 - Elysia y Bun Avanzado](<22 - Elysia y Bun Avanzado.md>) · [23 - Frontend Avanzado](<23 - Frontend Avanzado.md>) · [24 - AppSec Practico para Devs](<24 - AppSec Practico para Devs.md>) · [25 - Testing Avanzado y Calidad](<25 - Testing Avanzado y Calidad.md>) · [26 - Proyecto Guiado Capstone](<26 - Proyecto Guiado Capstone.md>) · [27 - Git y Flujo Pro](<27 - Git y Flujo Pro.md>) · [28 - Integraciones y Webhooks](<28 - Integraciones y Webhooks.md>)
 - Avanzado: [15 - Arquitectura y Patrones Avanzados](<15 - Arquitectura y Patrones Avanzados.md>) · [16 - Auth Avanzada y Autorizacion](<16 - Auth Avanzada y Autorizacion.md>) · [17 - Rendimiento y Escalado](<17 - Rendimiento y Escalado.md>) · [18 - Testing Avanzado y CICD](<18 - Testing Avanzado y CICD.md>) · [19 - Observabilidad y Operaciones](<19 - Observabilidad y Operaciones.md>) · [20 - Producto Real Uploads Email y Versionado](<20 - Producto Real Uploads Email y Versionado.md>)
