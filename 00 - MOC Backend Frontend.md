@@ -50,6 +50,12 @@ flowchart LR
 | 12 | [12 - Expo Mobile y Reusar el Stack](<12 - Expo Mobile y Reusar el Stack.md>) | Mismo backend/schemas en React Native: Eden + SecureStore + Metro monorepo |
 | 13 | [13 - Servicios Gratis sin Tarjeta](<13 - Servicios Gratis sin Tarjeta.md>) | Todo el stack a $0: Atlas M0, Pages, Tunnel, Resend… y qué servicios evitar (piden tarjeta) |
 | 14 | [14 - Mongo Avanzado Jobs y Observabilidad](<14 - Mongo Avanzado Jobs y Observabilidad.md>) | Agregaciones, transacciones (con su letra pequeña), colas/cron, logs y layout tmux dev |
+| 15 | [15 - Arquitectura y Patrones Avanzados](<15 - Arquitectura y Patrones Avanzados.md>) | Capas finas, paginación por cursor, soft delete, multi-tenancy |
+| 16 | [16 - Auth Avanzada y Autorizacion](<16 - Auth Avanzada y Autorizacion.md>) | RBAC, refresh tokens con rotación, reset seguro, anti-IDOR y OAuth/Better Auth |
+| 17 | [17 - Rendimiento y Escalado](<17 - Rendimiento y Escalado.md>) | Índices ESR, `select`, caché-aside, pools y pruebas de carga |
+| 18 | [18 - Testing Avanzado y CICD](<18 - Testing Avanzado y CICD.md>) | Factories, mocks de módulos, cobertura, Playwright POM y pipeline con caché |
+| 19 | [19 - Observabilidad y Operaciones](<19 - Observabilidad y Operaciones.md>) | Logs con request-id, Sentry, health/ready, métricas y apagado limpio |
+| 20 | [20 - Producto Real Uploads Email y Versionado](<20 - Producto Real Uploads Email y Versionado.md>) | Uploads a disco/R2, email con Resend, versionado de API y feature flags |
 
 ## 🧩 Decisiones del stack (y cuándo desviarse)
 
@@ -81,3 +87,4 @@ bun test                           # tests
 - Frontend: [05 - Frontend React Vite TS](<05 - Frontend React Vite TS.md>)
 - Todo junto: [06 - Full-Stack Elysia Eden Prisma](<06 - Full-Stack Elysia Eden Prisma.md>) · [08 - Errores Comunes y Debug](<08 - Errores Comunes y Debug.md>)
 - Producción y extras: [09 - Testing](<09 - Testing.md>) · [10 - Despliegue y DevOps](<10 - Despliegue y DevOps.md>) · [11 - Seguridad y Produccion](<11 - Seguridad y Produccion.md>) · [12 - Expo Mobile y Reusar el Stack](<12 - Expo Mobile y Reusar el Stack.md>) · [13 - Servicios Gratis sin Tarjeta](<13 - Servicios Gratis sin Tarjeta.md>) · [14 - Mongo Avanzado Jobs y Observabilidad](<14 - Mongo Avanzado Jobs y Observabilidad.md>)
+- Avanzado: [15 - Arquitectura y Patrones Avanzados](<15 - Arquitectura y Patrones Avanzados.md>) · [16 - Auth Avanzada y Autorizacion](<16 - Auth Avanzada y Autorizacion.md>) · [17 - Rendimiento y Escalado](<17 - Rendimiento y Escalado.md>) · [18 - Testing Avanzado y CICD](<18 - Testing Avanzado y CICD.md>) · [19 - Observabilidad y Operaciones](<19 - Observabilidad y Operaciones.md>) · [20 - Producto Real Uploads Email y Versionado](<20 - Producto Real Uploads Email y Versionado.md>)

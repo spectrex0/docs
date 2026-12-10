@@ -79,6 +79,12 @@ tu API sin escribir el cliente HTTP a mano.
 | 12 | [Expo Mobile y Reusar el Stack](<12 - Expo Mobile y Reusar el Stack.md>) | Mismo back/schemas en React Native: Eden + SecureStore + Metro |
 | 13 | [Servicios Gratis sin Tarjeta](<13 - Servicios Gratis sin Tarjeta.md>) | **Todo a $0:** Atlas M0, Pages, Tunnel, Resend… y qué evitar |
 | 14 | [Mongo Avanzado Jobs y Observabilidad](<14 - Mongo Avanzado Jobs y Observabilidad.md>) | Agregaciones, transacciones, colas/cron, logs y layout tmux dev |
+| 15 | [Arquitectura y Patrones Avanzados](<15 - Arquitectura y Patrones Avanzados.md>) | Capas finas, cursor pagination, soft delete, multi-tenancy |
+| 16 | [Auth Avanzada y Autorizacion](<16 - Auth Avanzada y Autorizacion.md>) | RBAC, refresh tokens con rotación, reset seguro, anti-IDOR |
+| 17 | [Rendimiento y Escalado](<17 - Rendimiento y Escalado.md>) | Índices ESR, `select`, caché-aside, pools y pruebas de carga |
+| 18 | [Testing Avanzado y CICD](<18 - Testing Avanzado y CICD.md>) | Factories, mocks, cobertura, Playwright POM y pipeline con caché |
+| 19 | [Observabilidad y Operaciones](<19 - Observabilidad y Operaciones.md>) | Logs con request-id, Sentry, health/ready, métricas y apagado limpio |
+| 20 | [Producto Real Uploads Email y Versionado](<20 - Producto Real Uploads Email y Versionado.md>) | Uploads a R2/S3, email con Resend, versionado y feature flags |
 
 ---
 
@@ -130,7 +136,13 @@ enlaces Markdown del repo funcionan igual que los wikilinks.
 ├── 11 - Seguridad y Produccion.md
 ├── 12 - Expo Mobile y Reusar el Stack.md
 ├── 13 - Servicios Gratis sin Tarjeta.md
-└── 14 - Mongo Avanzado Jobs y Observabilidad.md
+├── 14 - Mongo Avanzado Jobs y Observabilidad.md
+├── 15 - Arquitectura y Patrones Avanzados.md
+├── 16 - Auth Avanzada y Autorizacion.md
+├── 17 - Rendimiento y Escalado.md
+├── 18 - Testing Avanzado y CICD.md
+├── 19 - Observabilidad y Operaciones.md
+└── 20 - Producto Real Uploads Email y Versionado.md
 ```
 
 ## 🧩 Decisiones del stack
