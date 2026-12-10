@@ -49,6 +49,7 @@ curl -s localhost:5173 | head -5       # → HTML de Vite con <title> de tu app
 | Vite carga pero las llamadas dan 404 | el proxy `/api` no coincide con tus rutas | o la API escucha en otro puerto: revisa `vite.config.ts` y el prefijo real de rutas |
 | Cookie no persiste entre login y /me (curl) | no guardaste cookies en el jar | usa `-c` y `-b` con el mismo archivo en login **y** en `/me` (paso 4 arriba) |
 | Eden/tipos de API desactualizados en el editor | TS server con el tipo viejo cacheado | reinicia el TS server del editor (paleta de comandos) |
+| `ECMAScript imports/exports cannot be written in a CommonJS file under 'verbatimModuleSyntax'` | falta `"type": "module"` en el `package.json` más cercano al archivo | `bun pkg set type=module` ahí (en monorepo, en el `package.json` de cada app) y deja `"module": "ESNext"` + `"moduleResolution": "bundler"` en tsconfig |
 
 ## La base está sana cuando (todo junto, sin excepciones)
 - [ ] `bun --version` + `tsc --noEmit` limpios en api y web

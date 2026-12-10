@@ -97,6 +97,7 @@ export type Role = (typeof ROLES)[number]   // "admin" | "editor" | "viewer"
 | `implicitly has any` | función/objeto sin anotar | anota el retorno o usa `satisfies` |
 | Import JS sin tipos | paquete sin `.d.ts` | `bun add -d @types/<paquete>` o declara módulo mínimo |
 | `Object is possibly undefined` | `noUncheckedIndexedAccess` | guarda con `if (!x) return` o `arr[0]!` si estás *seguro* |
+| `ECMAScript imports/exports cannot be written in a CommonJS file under 'verbatimModuleSyntax'` | el `package.json` más cercano no declara `"type": "module"` y el archivo se trata como CJS | `bun pkg set type=module` en ese `package.json` (+ `"module": "ESNext"`, `"moduleResolution": "bundler"` en tsconfig); en monorepo va en el `package.json` de *cada app* |
 
 ## Comandos TS con Bun
 ```bash

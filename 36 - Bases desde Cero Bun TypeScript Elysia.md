@@ -37,6 +37,7 @@ bun --help | head -5
 mkdir -p ~/hola-ts/src && cd ~/hola-ts
 bun init -y                                    # crea package.json, tsconfig.json, index.ts, .gitignore
 bun add -d typescript @types/bun               # TypeScript + tipos de Bun (proyecto-local)
+bun pkg set type=module                        # ESM siempre: sin esto, verbatimModuleSyntax truena con los imports
 rm -f index.ts                                 # trabajamos en src/
 ```
 Reemplaza el `tsconfig.json` generado por la plantilla backend recomendada:
