@@ -197,7 +197,7 @@ enlaces Markdown del repo funcionan igual que los wikilinks.
 
 | Necesidad | Por defecto en esta guía | Alternativa |
 |---|---|---|
-| Runtime backend | Bun (`Bun.serve` bajo Elysia) | Node (solo si un paquete nativo lo exige) |
+| Runtime backend | Bun (`Bun.serve` bajo Elysia) | Deno Deploy (solo despliegues edge) |
 | Framework API | Elysia + Eden Treaty | Hono (más minimal, sin Treaty) |
 | ORM / datos | Prisma + MongoDB | Mongoose (modelos flexibles, hooks por documento) |
 | Validación | Zod compartido front↔back | `t` de Elysia (TypeBox) solo en el back |

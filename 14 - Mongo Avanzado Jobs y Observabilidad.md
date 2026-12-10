@@ -10,18 +10,17 @@ created: 2026-12-10
 > y checklist de accesibilidad/rendimiento front.
 
 ## Agregaciones: cuando `findMany` no alcanza
-```js
-// mongosh / driver: posts con conteo de comentarios y autor embebido por lookup
-db.posts.aggregate([
+```ts
+// Prisma: db.$runCommandRaw — el pipeline va como objetos TS planos
+const pipeline = [
   { $match: { published: true } },
-  { $lookup: {
-      from: "users", localField: "authorId", foreignField: "_id", as: "author",
-  }},
+  { $lookup: { from: "users", localField: "authorId", foreignField: "_id", as: "author" } },
   { $unwind: "$author" },
   { $group: { _id: "$authorId", totalPosts: { $sum: 1 }, titles: { $push: "$title" } } },
   { $sort: { totalPosts: -1 } },
   { $limit: 10 },
-])
+]
+const res = await db.$runCommandRaw({ aggregate: "posts", pipeline, cursor: {} })
 ```
 - **Regla ESR para índices:** *Equality → Sort → Range* en ese orden
   (ej. `{ status: 1, createdAt: -1 }` para “publicados recientes”).

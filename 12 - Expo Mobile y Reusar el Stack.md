@@ -19,12 +19,12 @@ bunx expo install expo-secure-store @tanstack/react-query
 
 ## Metro en monorepo (obligatorio para ver `packages/shared`)
 Sin esto Metro no encuentra el paquete compartido fuera de `apps/mobile`:
-```js
-// apps/mobile/metro.config.js
-const { getDefaultConfig } = require("expo/metro-config")
-const path = require("path")
+```ts
+// apps/mobile/metro.config.ts
+import { getDefaultConfig } from "expo/metro-config"
+import path from "node:path"
 
-const projectRoot = __dirname
+const projectRoot = import.meta.dirname
 const workspaceRoot = path.resolve(projectRoot, "../..")
 
 const config = getDefaultConfig(projectRoot)
@@ -33,8 +33,11 @@ config.resolver.nodeModulesPaths = [
   path.resolve(projectRoot, "node_modules"),
   path.resolve(workspaceRoot, "node_modules"),
 ]
-module.exports = config
+export default config
 ```
+> [!note] Metro en TS
+> Expo reciente carga `metro.config.ts` (instala `typescript` en el proyecto).
+> Si tu versión exacta solo acepta `.js`, el mismo contenido renombrado funciona igual.
 
 ## Eden Treaty en React Native (token Bearer, NO cookies)
 En móvil no hay cookie jar fiable como en web: la sesión va como

@@ -7,7 +7,7 @@ created: 2026-12-10
 > [!info] Qué es Bun
 > Runtime + bundler + transpilador + package manager en un solo binario (Zig).
 > Corre TypeScript **nativo sin compilar**, instala paquetes ~10-20× más
-> rápido que npm/yarn y trae `fetch`, servidor y test propios. Es el motor
+> rápido que otros gestores y trae `fetch`, servidor y test propios. Es el motor
 > debajo de [03 - Elysia.js Backend](<03 - Elysia.js Backend.md>).
 
 ## Instalación y verificación
@@ -31,7 +31,7 @@ bun remove lodash                     # quitar
 bun update                            # revisar ^ de package.json
 bun install                           # instalar todo (usa bun.lockb/text)
 bun pm ls                             # árbol de paquetes instalados
-bunx <paquete>                        # ejecuta binario sin instalar (como npx, pero rápido)
+bunx <paquete>                        # ejecuta binario sin instalar (ejecutable efímero)
 bunx tsc --noEmit                     # typecheck puntual sin instalar typescript local
 ```
 
@@ -103,11 +103,11 @@ test("suma", () => { expect(1 + 1).toBe(2) })
 > (1.2+ lo mejoró mucho). Si falla, arranca cada app con `bun run --cwd apps/api dev`
 > en dos terminales tmux — simple y a prueba de balas.
 
-## Compatibilidad Node: qué vigilar
-- La mayoría de paquetes npm funcionan; los que tocan **APIs nativas de Node
-  muy internas** (`node:fs` raro, binarios `.node` viejos) pueden fallar.
-- Si un paquete falla en Bun, prueba `bun --bun run <script>` (fuerza runtime Bun en vez de Node en binarios).
-- `process.env`, `__dirname` vía `import.meta.dir` es más Bun-idiomático.
+## Compatibilidad de paquetes: qué vigilar
+- La mayoría de paquetes del registro público funcionan en Bun; los que tocan
+  **APIs internas de otros runtimes** (binarios nativos viejos) pueden fallar.
+- Si un paquete falla en Bun, prueba `bun --bun run <script>` (fuerza el runtime Bun en binarios).
+- `process.env` funciona; para rutas usa `import.meta.dir`, que es más Bun-idiomático que `__dirname`.
 
 ## Trucos que ahorran tiempo
 | Truco | Comando / detalle |

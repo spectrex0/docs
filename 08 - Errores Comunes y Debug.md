@@ -37,7 +37,7 @@ created: 2026-12-10
 | `Cannot find module '@/...'` | alias no mapeado en el tsconfig *de esa app* | `paths` en el tsconfig correcto + reiniciar TS server |
 | Vite compila pero `tsc` truena | Vite no chequea tipos | corre `bunx tsc --noEmit` aparte (y en CI) |
 | Hot-reload no aplica un cambio | import raro o `.env` editado en caliente | reinicia el proceso dev; Bun `--hot` recarga código, no siempre env |
-| Un paquete npm falla solo en Bun | binario nativo/API Node interna | prueba `bun --bun run <script>`; si persiste, ese servicio va con Node (convive sin drama) |
+| Un paquete del registro falla solo en Bun | binario nativo/API interna de otro runtime | prueba `bun --bun run <script>`; si persiste, aísla ese servicio tras tu API (TypeScript) como proceso externo |
 | `EADDRINUSE` en Vite y API a la vez | 5173/3000 tomados por procesos viejos | `ss -tulpn` y limpieza de procesos huérfanos |
 
 ## Mongo en Atlas (nube)

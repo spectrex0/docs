@@ -54,19 +54,21 @@ docker compose up -d mongo             # Mongo local
 mongosh "mongodb://u:p@localhost:27017/db?authSource=admin"
 ```
 
-## mongosh: comandos que salvarán una tarde
-```js
-show dbs; use tokyo-app
-db.getCollectionNames()
-db.user.find().limit(5).pretty()
-db.user.findOne({ email: "a@b.com" })
-db.user.countDocuments()
-db.user.getIndexes()
-db.user.createIndex({ email: 1 }, { unique: true })
-db.user.updateOne({ email: "a@b.com" }, { $set: { name: "Nuevo" } })
-db.user.deleteOne({ email: "a@b.com" })
-db.posts.aggregate([{ $match: { authorId: ObjectId("...") } }, { $limit: 5 }])
-db.runCommand({ ping: 1 })
+## Consultas rápidas (TypeScript/Prisma; mongosh solo para inspeccionar)
+```ts
+// db = tu PrismaClient singleton (ver [[04 - MongoDB y Prisma]])
+await db.user.findMany({ take: 5 })
+await db.user.findUnique({ where: { email: "a@b.com" } })
+await db.user.count()
+await db.user.create({ data: { email: "a@b.com", name: "Nuevo", passwordHash: "..." } })
+await db.user.update({ where: { email: "a@b.com" }, data: { name: "Nuevo" } })
+await db.user.delete({ where: { email: "a@b.com" } })
+```
+Inspección puntual con la shell `mongosh` de Mongo (no es código de tu proyecto):
+```bash
+mongosh "mongodb://u:p@localhost:27017/tokyo-app?authSource=admin" --eval 'db.user.getIndexes()'
+mongosh "mongodb://u:p@localhost:27017/tokyo-app?authSource=admin" --eval 'db.runCommand({ ping: 1 })'
+mongosh "mongodb://u:p@localhost:27017/tokyo-app?authSource=admin" --eval 'db.user.createIndex({ email: 1 }, { unique: true })'   # o @@unique en Prisma + db push
 ```
 
 ## Frontend (Vite/React)

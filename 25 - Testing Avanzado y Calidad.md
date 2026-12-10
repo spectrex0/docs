@@ -52,26 +52,36 @@ test("hash nunca devuelve el texto plano", async () => {
 ```
 Brilla en: parsers, cursores, validaciones, `publicUser` (nunca filtra `passwordHash`).
 
-## 3) Carga con k6 (guión reutilizable contra tu API)
-```js
-// load/k6-smoke.js
-import http from "k6/http"
-import { check } from "k6"
+## 3) Carga ligera en TypeScript (sin k6: script Bun propio)
+```ts
+// load/smoke.ts — vuela contra /health y un endpoint con DB
+const BASE = process.env.LOAD_BASE ?? "http://localhost:3000"
+const VUS = 20
+const DURATION_MS = 30_000
+let ok = 0
+let fail = 0
+const t0 = Date.now()
 
-export const options = {
-  vus: 20,
-  duration: "30s",
-  thresholds: { http_req_failed: ["rate<0.01"], http_req_duration: ["p(95)<500"] },
+async function worker(): Promise<void> {
+  while (Date.now() - t0 < DURATION_MS) {
+    try {
+      const res = await fetch(`${BASE}/health`)
+      if (res.ok) ok++
+      else fail++
+    } catch {
+      fail++
+    }
+  }
 }
-export default function () {
-  const res = http.get("http://localhost:3000/health")
-  check(res, { "status 200": (r) => r.status === 200 })
-}
+
+await Promise.all(Array.from({ length: VUS }, () => worker()))
+const seconds = (Date.now() - t0) / 1000
+console.log({ seconds, ok, fail, rps: Math.round((ok + fail) / seconds) })
 ```
 ```bash
-k6 run load/k6-smoke.js
+bun run load/smoke.ts
 ```
-Complemento rápido sin instalar k6 en la máquina: `autocannon` (ya en [17 - Rendimiento y Escalado](<17 - Rendimiento y Escalado.md>)).
+Complemento rápido sin escribir código: `autocannon` por CLI (ya en [17 - Rendimiento y Escalado](<17 - Rendimiento y Escalado.md>)).
 
 ## 4) Regresión visual + accesibilidad con Playwright
 ```bash
