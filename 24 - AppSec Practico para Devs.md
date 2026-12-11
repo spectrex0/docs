@@ -76,7 +76,7 @@ Y en local, la costumbre de oro: `.env` en `.gitignore` desde el primer commit.
 - [ ] Autorización en el back por recurso/tenant, anti-IDOR 404 ([16 - Auth Avanzada y Autorizacion](<16 - Auth Avanzada y Autorizacion.md>))
 - [ ] Headers: CSP, `X-Content-Type-Options`, `X-Frame-Options`, HSTS en HTTPS
 - [ ] Rate-limit en auth + uploads con límites de tipo/tamaño
-- [ ] `bun audit` en CI ([18 - Testing Avanzado y CICD](<18 - Testing Avanzado y CICD.md>))
+- [ ] `bun audit` en CI ([18 - CICD y Entornos](<18 - CICD y Entornos.md>))
 - [ ] Errores del servidor sin stack traces al cliente ([19 - Observabilidad y Operaciones](<19 - Observabilidad y Operaciones.md>))
 
 Revísalo contra el OWASP Top 10 cada vez que agregues una superficie nueva (ruta, upload, webhook, fetch a URL de usuario…).

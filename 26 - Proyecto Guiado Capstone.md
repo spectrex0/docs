@@ -26,7 +26,7 @@ emite facturas, sube el logo/comprobante y recibe recordatorios de pago por emai
 ## Hito 2 — Tenants, roles y anti-IDOR
 - [ ] Modelos `User` (rol), `Invoice` con `tenantId` + `@@unique([tenantId, number])` ([04 - MongoDB y Prisma](<04 - MongoDB y Prisma.md>))
 - [ ] Guard RBAC por rol y lecturas siempre acotadas por tenant de la sesión ([16 - Auth Avanzada y Autorizacion](<16 - Auth Avanzada y Autorizacion.md>))
-- [ ] Tests: un tenant **no** puede leer la factura de otro (404, no 403) ([18 - Testing Avanzado y CICD](<18 - Testing Avanzado y CICD.md>))
+- [ ] Tests: un tenant **no** puede leer la factura de otro (404, no 403) ([18 - CICD y Entornos](<18 - CICD y Entornos.md>))
 - Criterio: suite con caso IDOR explícito en verde
 
 ## Hito 3 — CRUD con paginación por cursor + front real
@@ -42,7 +42,7 @@ emite facturas, sube el logo/comprobante y recibe recordatorios de pago por emai
 - Criterio: subir un archivo, verlo servido, y recibir el correo de prueba en tu bandeja/sandbox
 
 ## Hito 5 — Calidad y CI
-- [ ] GitHub Actions: install cacheado → `prisma db push` (mongo de CI) → `tsc --noEmit` → `bun test` → build Docker ([18 - Testing Avanzado y CICD](<18 - Testing Avanzado y CICD.md>))
+- [ ] GitHub Actions: install cacheado → `prisma db push` (mongo de CI) → `tsc --noEmit` → `bun test` → build Docker ([18 - CICD y Entornos](<18 - CICD y Entornos.md>))
 - [ ] Type-contract test del cliente Eden y un chequeo Axe en `/login` ([25 - Testing Avanzado y Calidad](<25 - Testing Avanzado y Calidad.md>))
 - Criterio: un push roto truena en CI *antes* de mergear, con el error claro
 

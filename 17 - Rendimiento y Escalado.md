@@ -72,4 +72,4 @@ Mide `/ping` (techo del servidor) vs un endpoint con DB: la diferencia es tu cos
 > [!tip] La regla que ahorra semanas
 > Índices + `select` + paginación resuelven el 90%. Redis y réplicas son para el otro 10% — llega ahí cuando las métricas lo pidan, no antes.
 
-Siguiente → [18 - Testing Avanzado y CICD](<18 - Testing Avanzado y CICD.md>)
+Siguiente → [18 - CICD y Entornos](<18 - CICD y Entornos.md>)
