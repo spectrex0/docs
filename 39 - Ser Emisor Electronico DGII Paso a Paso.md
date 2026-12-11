@@ -53,6 +53,77 @@ created: 2026-12-10
 > - Verifica disponibilidad del nombre comercial en ONAPI **antes** de redactar estatutos.
 > - El impuesto de constitución depende del **capital social autorizado**: no lo inflas sin necesidad; la calculadora oficial te da el monto exacto antes de pagar.
 
+### 0.5.1 Persona física — qué pones en cada sección (formulario OFV)
+
+> Los campos marcados con `*` son obligatorios y hay que pulsar **Guardar Cambios** al terminar cada sección. Nombres de secciones/campos según los instructivos oficiales de inscripción; el portal es la fuente final si algún rótulo cambia. La columna *Qué pones* es la guía práctica de llenado.
+
+| Sección | Campo | Qué pones |
+|---|---|---|
+| Encabezado | Tipo de Solicitud | `Inscripción al RNC` |
+| Encabezado | Inscripción al RNC | `Persona Física` |
+| Encabezado | RNC/Cédula | Tu cédula de 11 dígitos **sin guiones** → Siguiente |
+| Datos Generales | Identidad precargada desde la cédula/JCE | Verifica nombre exacto igual que en tu cédula; si algo viene mal, corrígelo antes de guardar |
+| Datos Generales | Registro Mercantil (opcional) | Solo números, sin letras, si posees registro mercantil |
+| Datos Generales | Expediente ONAPI (opcional) | Número de expediente si tienes nombre comercial registrado |
+| Domicilio y Datos de Contacto | Provincia / Municipio / Sector | Dropdowns según tu domicilio real |
+| Domicilio y Datos de Contacto | Calle y No. / Edificio / Apto. / Local | Tu dirección de habitación completa, tal como la puedas notificar |
+| Domicilio y Datos de Contacto | No. de contrato de electricidad a tu nombre + compañía proveedora (Edeeste/Edenorte/EdESur) | El de tu factura de luz vigente, si lo tienes; es evidencia del domicilio |
+| Domicilio y Datos de Contacto | Referencia Geográfica | Opcional: marca tu ubicación en el mapa |
+| Domicilio y Datos de Contacto | Teléfono oficina / Móvil / Otro teléfono | El móvil debe recibir el código OTP de validación |
+| Domicilio y Datos de Contacto | Correo electrónico | **El que revises a diario**: ahí llega la respuesta y el acta; un error aquí = trámite perdido |
+| Domicilio y Datos de Contacto | ¿Desarrollas tu actividad en oficina o local? | Si sí, la marcas y se habilita la sección siguiente |
+| Domicilio Oficina Local (condicional) | Mismos campos de domicilio | La dirección **donde trabajas** (negocio/oficina), no tu casa |
+| Actividad Económica | Tipo de facturación que te corresponde | La opción que el sistema te ofrece según tu actividad |
+| Actividad Económica | Actividad principal (CIIU) | **Nueva actividad económica** → busca en el catálogo CIIU tu actividad real → la agregas como primaria → *Agregar y Cerrar* |
+| Actividad Económica | Actividades secundarias (hasta 5) | Repite el buscador CIIU con tu actividad; *Eliminar* quita una; puedes cambiar cuál es la primaria |
+| Actividad Económica | Casilla RST | Solo si tu contador confirmó que calificas al Régimen Simplificado de Tributación |
+| Actividad Económica | Obligaciones que se activarán | Léelas: el sistema te muestra tus deberes según las actividades elegidas |
+| Otros Datos Registro | Correo y teléfono de contacto/notificación | Los mismos que recibirán el enlace para imprimir/firmar y el acta |
+| Cierre | Acepto los Términos y Condiciones ✓ | Obligatorio para continuar |
+| Cierre | ¿Desea crear Oficina Virtual? ✓ | Sí: te crea el acceso OFV que usarás en todo lo demás |
+| Cierre | Adjuntos (Procesar Cambios) | Copia de cédula **ambos lados (obligatoria)** + documento de domicilio + ONAPI/Registro Mercantil si los posees (PDF/PNG/JPG) |
+| Cierre | Resumen → medio de contacto → Enviar → código → Validar | El código llega al teléfono/correo que elegiste; sin validarlo no se procesa |
+| Post-envío | Imprimir, firmar y enviar el formulario | A `incorporacion-rnc@dgii.gov.do` dentro de **30 días**; luego el acta llega en ≤24 h (buzón OFV/correo o retiro en Administración Local) |
+
+En papel (presencial) el formulario es el **RC-01**: mismas secciones, llenado y firmado, depositado con los mismos documentos.
+
+### 0.5.2 Persona jurídica — qué pones en cada sección (formulario OFV de Sociedades)
+
+| Sección | Campo | Qué pones |
+|---|---|---|
+| Encabezado | Tipo de Solicitud / Inscripción al RNC | `Inscripción al RNC` → `Sociedades` → Siguiente (tipos: SRL, SA, SAS, EIRL, comanditas, nombre colectivo, accidental, empresa extranjera para fines comerciales) |
+| Datos Generales | Razón social / Nombre comercial | El nombre exacto de los estatutos **y** el nombre comercial registrado en ONAPI |
+| Datos Generales | No. Expediente ONAPI | El del certificado de nombre comercial, si lo posees |
+| Datos Generales | Registro Mercantil | **Solo números**, sin letras, el del Certificado de Registro Mercantil |
+| Datos Generales | Cámara de Comercio y Producción | La de la provincia del domicilio fiscal (alerta típica: si el domicilio es La Altagracia, la cámara es la de Higüey) |
+| Domicilio y Datos de Contacto | Provincia / Municipio / Sector / Calle No. / Edificio / Apto. / Local | El domicilio social declarado en estatutos |
+| Domicilio y Datos de Contacto | No. contrato de electricidad del solicitante + compañía proveedora | Evidencia del domicilio (factura de luz vigente) |
+| Domicilio y Datos de Contacto | Referencia Geográfica | Opcional: ubicación en el mapa |
+| Domicilio y Datos de Contacto | Teléfono oficina / Móvil / Otro teléfono | El móvil recibe el código de validación |
+| Domicilio y Datos de Contacto | Correo electrónico | Debe guardar relación con la sociedad y **no estar ya registrado** en la base de la DGII; ahí llega la preaprobación (respuesta OFV: 3 días laborables) |
+| Domicilio y Datos de Contacto | Página web | Tu web institucional, si la tienes |
+| Datos de la Sociedad | Fecha de cierre | El cierre de ejercicio fiscal de los estatutos |
+| Datos de la Sociedad | Conjunto económico | Sí/No: si la sociedad pertenece a un grupo económico que controla/financia a otras |
+| Capital | Capital social | El monto registrado (el mismo del Registro Mercantil/estatutos; de ahí salió el impuesto de constitución) |
+| Actividad Económica | Tipo de facturación + actividad primaria (CIIU) + hasta 5 secundarias | Igual que persona física: *Nueva actividad económica* → catálogo CIIU → *Agregar y Cerrar* |
+| Actividad Económica | Casilla RST | Solo si la sociedad califica y tu contador lo confirmó |
+| Cierre | Acepto términos ✓ + ¿Desea crear Oficina Virtual? ✓ | La casilla OFV crea el acceso de la sociedad |
+| Cierre | Adjuntos (PDF/PNG/JPG, según tipo de sociedad) | RC-02 firmado (el sistema lo genera para imprimir/firmar), Certificado de Registro Mercantil, nombre comercial ONAPI si lo posee, cédula de **todos** los accionistas ambos lados (pasaporte si extranjero sin cédula; acta de nacimiento si menor) |
+| Post-envío | Preaprobación → imprimir/firmar → depositar | El formulario firmado lo deposita un accionista/socio mayoritario, miembro del consejo o representante legal apoderado en la Administración Local; **al momento de la visita se activa el RNC y entregan el acta** |
+| Post-envío | Tiempos | OFV: 3 días laborables · Ventanilla única (formalizate.gob.do, solo EIRL/SRL): 3–7 · Presencial: 6 |
+
+> [!warning] Freno típico en jurídicas
+> Los accionistas deben estar **previamente registrados** en la DGII (tener cédula/RNC reconocido por el sistema); si un socio no aparece, la solicitud se detiene hasta que esa persona se inscriba. Inscríbelos primero **(práctica: hazlo antes de constituir)**.
+
+### 0.5.3 Formularios que siguen después del RNC (campos conocidos)
+
+| Formulario | Campos/secciones que pide |
+|---|---|
+| **Alta de NCF** (OFV) | La autorización de secuencias de comprobantes: el portal trabaja sobre tus datos básicos ya registrados; verifica en la ficha vigente del trámite los tipos/cantidades a autorizar antes de someterla |
+| **FI-GDF-016 Solicitud para ser Emisor Electrónico** (OFV) | Datos del contribuyente y Datos del Representante (prellenados desde la OFV) |
+| **Postulación en el Portal de Certificación** | Datos del contribuyente + Datos del Representante (prellenados) y **Datos del software**: Tipo de Registro (Emisor Electrónico), Tipo de Software (adquirido a proveedor externo o desarrollado por la empresa), datos del software y **URLs de servicios** (recepción e-CF, aprobación comercial, autenticación opcional) por ambiente |
+| **FI-GDF-017 Proveedor de Servicios FE** | Requisitos documentales de §6 (políticas, bitácora, respaldos, web, soporte, contacto DGII) |
+
 Fichas oficiales: [Persona Física](https://dgii.gov.do/servicios/Paginas/det-RNC-IncorporacionRNCPersFisicas.aspx) · [Sociedades SRL/SA/SAS](https://dgii.gov.do/servicios/Paginas/det-RNC-IncorpRNCSociedadesSRL.aspx) · [Formulario de incorporación (portal)](https://www.dgii.gov.do/OFV/RegistroNacionalContribuyentes/Solicitudes/FormularioIncorporacion.aspx) · [Catálogo completo RNC (PDF)](https://dgii.gov.do/servicios/Catlogos%20completos/RNC.pdf?csf=1&e=6pZ2jX) · [Guía RNC (PDF)](https://dgii.gov.do/publicacionesOficiales/bibliotecaVirtual/contribuyentes/rnc/Documents/Guia%202%20-%20(RNC).pdf)
 
 ## 1. Requisitos previos (todo esto ANTES de solicitar)
