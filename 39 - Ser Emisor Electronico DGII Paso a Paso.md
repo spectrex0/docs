@@ -64,6 +64,7 @@ created: 2026-12-10
 | Encabezado | RNC/Cédula | Tu cédula de 11 dígitos **sin guiones** → Siguiente |
 | Datos Generales | Identidad precargada desde la cédula/JCE | Verifica nombre exacto igual que en tu cédula; si algo viene mal, corrígelo antes de guardar |
 | Datos Generales | Registro Mercantil (opcional) | Solo números, sin letras, si posees registro mercantil |
+| Datos Generales | Nombre Comercial (opcional) | Solo si tienes nombre comercial registrado en ONAPI: la denominación **exacta del certificado**. Si no posees ninguno, déjalo vacío (no inventes uno) |
 | Datos Generales | Expediente ONAPI (opcional) | Número de expediente si tienes nombre comercial registrado |
 | Domicilio y Datos de Contacto | Provincia / Municipio / Sector | Dropdowns según tu domicilio real |
 | Domicilio y Datos de Contacto | Calle y No. / Edificio / Apto. / Local | Tu dirección de habitación completa, tal como la puedas notificar |
@@ -92,7 +93,8 @@ En papel (presencial) el formulario es el **RC-01**: mismas secciones, llenado y
 | Sección | Campo | Qué pones |
 |---|---|---|
 | Encabezado | Tipo de Solicitud / Inscripción al RNC | `Inscripción al RNC` → `Sociedades` → Siguiente (tipos: SRL, SA, SAS, EIRL, comanditas, nombre colectivo, accidental, empresa extranjera para fines comerciales) |
-| Datos Generales | Razón social / Nombre comercial | El nombre exacto de los estatutos **y** el nombre comercial registrado en ONAPI |
+| Datos Generales | Razón social | El nombre legal completo de estatutos/Registro Mercantil, **con** el sufijo de la forma jurídica (ej.: `Tokyo Blue SRL`) |
+| Datos Generales | Nombre Comercial | La denominación **exacta del certificado de ONAPI** (ej.: `Tokyo Blue`, normalmente sin el sufijo SRL/SA si así quedó registrada). Si aún no posees certificado ONAPI, déjalo vacío: es opcional en la DGII ("si lo posee") y puedes registrarlo en paralelo; nunca pongas un nombre distinto al del certificado |
 | Datos Generales | No. Expediente ONAPI | El del certificado de nombre comercial, si lo posees |
 | Datos Generales | Registro Mercantil | **Solo números**, sin letras, el del Certificado de Registro Mercantil |
 | Datos Generales | Cámara de Comercio y Producción | La de la provincia del domicilio fiscal (alerta típica: si el domicilio es La Altagracia, la cámara es la de Higüey) |
