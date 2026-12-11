@@ -7,7 +7,7 @@ created: 2026-12-10
 > [!info] Alcance
 > SPA rápida con **Vite + React + TS**, Tailwind v4, cliente tipado contra
 > Elysia con **Eden Treaty** y datos con **TanStack Query**. Si necesitas
-> SSR/SEO, tu proyecto E-NODE-WEB (Next.js) es la ruta — esta nota es la SPA.
+> SSR/SEO, tu proyecto ECF-NODE-WEB (Next.js) es la ruta — esta nota es la SPA.
 
 ## Crear y correr
 ```bash

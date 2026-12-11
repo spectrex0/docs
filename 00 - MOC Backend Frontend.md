@@ -88,7 +88,7 @@ flowchart LR
 | Framework API | Elysia + Eden Treaty | Hono (más minimal, sin Treaty) |
 | ORM / datos | Prisma + MongoDB | Mongoose (modelos más flexibles, sin tipos de schema tan fuertes) |
 | Validación | Zod compartido front↔back | `t` de Elysia (TypeBox) solo en el back |
-| Frontend web | Vite + React + TS + Tailwind v4 | Next.js si necesitas SSR/SEO (tu E-NODE-WEB ya es ese caso) |
+| Frontend web | Vite + React + TS + Tailwind v4 | Next.js si necesitas SSR/SEO (tu ECF-NODE-WEB ya es ese caso) |
 | Auth | JWT en cookie httpOnly (`@elysiajs/jwt`) | Better Auth si quieres OAuth/magic links listos |
 
 > [!tip] Regla de oro del stack
