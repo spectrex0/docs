@@ -74,7 +74,7 @@ created: 2026-12-10
 | Domicilio y Datos de Contacto | Correo electrónico | **El que revises a diario**: ahí llega la respuesta y el acta; un error aquí = trámite perdido |
 | Domicilio y Datos de Contacto | ¿Desarrollas tu actividad en oficina o local? | Si sí, la marcas y se habilita la sección siguiente |
 | Domicilio Oficina Local (condicional) | Mismos campos de domicilio | La dirección **donde trabajas** (negocio/oficina), no tu casa |
-| Actividad Económica | Tipo de facturación que te corresponde | La opción que el sistema te ofrece según tu actividad |
+| Actividad Económica | Tipo de facturación que te corresponde | Qué tipos de comprobante emitirás: **Crédito Fiscal** (B01→E31: clientes empresa con RNC que sustentan ITBIS/gastos), **Consumidor Final** (B02→E32: ventas al público sin valor fiscal) o **ambos** si vendes a los dos tipos de cliente. Es la declaración de tu operación; la autorización de secuencias (Alta de NCF / rangos e-NCF) se pide después por tipo, y en cada venta eliges el tipo según el cliente |
 | Actividad Económica | Actividad principal (CIIU) | **Nueva actividad económica** → busca en el catálogo CIIU tu actividad real → la agregas como primaria → *Agregar y Cerrar* |
 | Actividad Económica | Actividades secundarias (hasta 5) | Repite el buscador CIIU con tu actividad; *Eliminar* quita una; puedes cambiar cuál es la primaria |
 | Actividad Económica | Casilla RST | Solo si tu contador confirmó que calificas al Régimen Simplificado de Tributación |
@@ -107,7 +107,7 @@ En papel (presencial) el formulario es el **RC-01**: mismas secciones, llenado y
 | Datos de la Sociedad | Fecha de cierre | El cierre de ejercicio fiscal de los estatutos |
 | Datos de la Sociedad | Conjunto económico | Sí/No: si la sociedad pertenece a un grupo económico que controla/financia a otras |
 | Capital | Capital social | El monto registrado (el mismo del Registro Mercantil/estatutos; de ahí salió el impuesto de constitución) |
-| Actividad Económica | Tipo de facturación + actividad primaria (CIIU) + hasta 5 secundarias | Igual que persona física: *Nueva actividad económica* → catálogo CIIU → *Agregar y Cerrar* |
+| Actividad Económica | Tipo de facturación + actividad primaria (CIIU) + hasta 5 secundarias | Tipo de facturación igual que persona física (Crédito Fiscal / Consumidor Final / ambos, según tu clientela). Actividades: *Nueva actividad económica* → catálogo CIIU → *Agregar y Cerrar* |
 | Actividad Económica | Casilla RST | Solo si la sociedad califica y tu contador lo confirmó |
 | Cierre | Acepto términos ✓ + ¿Desea crear Oficina Virtual? ✓ | La casilla OFV crea el acceso de la sociedad |
 | Cierre | Adjuntos (PDF/PNG/JPG, según tipo de sociedad) | RC-02 firmado (el sistema lo genera para imprimir/firmar), Certificado de Registro Mercantil, nombre comercial ONAPI si lo posee, cédula de **todos** los accionistas ambos lados (pasaporte si extranjero sin cédula; acta de nacimiento si menor) |
