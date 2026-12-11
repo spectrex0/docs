@@ -39,6 +39,7 @@ created: 2026-12-10
 **Presencial (alternativa):** deposita en Sede Central (CAC) o tu Administración Local: formulario **RC-01** llenado/firmado, copia de cédula de ambos lados, documento de domicilio, y los opcionales de arriba (ONAPI/Registro Mercantil); carta de autorización + cédula del autorizado si va un tercero (menores: tutor firma el RC-01).
 
 > [!tip] Trucos RNC persona física
+> - **Sin factura de servicio a tu nombre** (vives con familia, casa de un familiar, etc.): no dejes el domicilio vacío ni inventes un número de contrato. Adjunta en su lugar: (1) factura reciente de luz/agua/teléfono/internet **del titular de la vivienda** a esa dirección + (2) **carta firmada del titular** (con copia de su cédula) certificando que resides ahí + (3) tu copia de cédula. Como refuerzo, una carta de residencia de la junta de vecinos. Si el formulario no te exige el número de contrato de electricidad, déjalo en blanco y soporta el domicilio con esos adjuntos; si la OFV observa, llévalo presencial a tu Administración Local, que es donde estas alternativas se validan en persona. Nunca pongas el número de contrato de otra persona como si fuera tuyo.
 > - El correo que pongas es **la vía de respuesta**: revísalo (ahí llega el enlace del formulario firmado y el acta).
 > - Marca *¿Desea crear Oficina Virtual?* desde la inscripción: la necesitarás para Alta de NCF, certificado y solicitud de emisor.
 > - Decide el **RST** en la sección de Actividad Económica con tu contador antes de enviar: cambiar de régimen después es otro trámite.
