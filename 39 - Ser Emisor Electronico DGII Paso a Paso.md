@@ -18,9 +18,46 @@ created: 2026-12-10
 > [!warning] Exclusividad FG ↔ sistema propio
 > Para usar el FG **no debes haber sido autorizado a emitir e-CF por otra vía**, y viceversa. Un cliente que empiece con el FG no puede emitir además con sistema propio hasta cambiar de modalidad ante la DGII. No ofrezcas el FG como “integración” dentro de ECF-NODE: es un portal manual, no una API.
 
+## 0.5 Antes de todo: obtener tu RNC (si no lo tienes)
+
+> [!important] La distinción que ahorra tiempo
+> - **Persona física**: tu RNC **es tu número de cédula** (11 dígitos); nadie te asigna un número nuevo. “Sacar el RNC” = **inscribirte como contribuyente** para activar tus obligaciones según tu actividad económica (CIIU).
+> - **Persona jurídica** (SRL/SA/SAS): la DGII te asigna un **RNC de 9 dígitos** tras constituir la sociedad y registrarla.
+> - **Registrados (RR-01)**: registro ocasional para un trámite puntual; **no** te habilita a emitir ni solicitar NCF. No lo confundas con inscripción de contribuyente.
+> - Primero verifica si ya estás inscrito y tu estatus: [Consulta de RNC](https://dgii.gov.do/herramientas/consultas/Paginas/RNC.aspx). Trámite **gratuito** en todas las vías (Ley 11-92, art. 50).
+
+### Persona física — en línea por la OFV (recomendado)
+
+1. Entra a la [Oficina Virtual](https://dgii.gov.do/ofv/login.aspx) → menú **Inscripción y Actualización al RNC** → Tipo de Solicitud: **Inscripción al RNC** → **Persona Física**.
+2. Digita tu **cédula sin guiones** → Siguiente. Completa cada sección (Datos Generales, Domicilio y Contacto, **Actividad Económica** con código CIIU — 1 actividad principal y hasta 5 secundarias) pulsando **Guardar Cambios** en cada una. Si aplica, marca *¿Desea acogerse al RST?*
+3. Marca **Acepto los Términos y Condiciones** y la casilla **¿Desea crear Oficina Virtual?** (te crea el acceso OFV, que necesitarás para todo lo demás) → **Verificar y Continuar**.
+4. Adjunta la **copia de la cédula de ambos lados (obligatoria)** y, según aplique: documento que justifique el domicilio declarado (contrato de alquiler notarizado, factura de servicio, etc.), certificado de nombre comercial ONAPI si lo posees, Certificado del Registro Mercantil si lo posees → **Procesar Cambios**.
+5. Revisa el resumen, elige medio de contacto (teléfono/correo) → **Enviar** → inserta el código recibido → **Validar**.
+6. Te enviarán un enlace para **imprimir el formulario, firmarlo y enviarlo a `incorporacion-rnc@dgii.gov.do` — tienes 30 días** (si no lo envías, la solicitud se desestima). El acta definitiva llega al buzón OFV/correo en ≤24 h tras enviarlo firmado, o la retiras en tu Administración Local.
+7. Tiempos: presencial **inmediato** · virtual **24 horas** · con verificación de actividad económica **15 días laborables**.
+
+**Presencial (alternativa):** deposita en Sede Central (CAC) o tu Administración Local: formulario **RC-01** llenado/firmado, copia de cédula de ambos lados, documento de domicilio, y los opcionales de arriba (ONAPI/Registro Mercantil); carta de autorización + cédula del autorizado si va un tercero (menores: tutor firma el RC-01).
+
+> [!tip] Trucos RNC persona física
+> - El correo que pongas es **la vía de respuesta**: revísalo (ahí llega el enlace del formulario firmado y el acta).
+> - Marca *¿Desea crear Oficina Virtual?* desde la inscripción: la necesitarás para Alta de NCF, certificado y solicitud de emisor.
+> - Decide el **RST** en la sección de Actividad Económica con tu contador antes de enviar: cambiar de régimen después es otro trámite.
+
+### Persona jurídica (SRL / SA / SAS)
+
+1. **Constituye la sociedad**: elige y registra el nombre comercial (ONAPI), estatutos/acta constitutiva, **Registro Mercantil** en la Cámara de Comercio de tu provincia y paga el **impuesto por constitución de compañías** (monto según capital social autorizado; calcula con la [Calculadora de Constitución de Compañías](https://dgii.gov.do/herramientas/calculadoras/Paginas/Constitucion-de-Companias.aspx) — la autorización de pago tiene validez de 5 días). Todo esto junto se puede hacer por la ventanilla única **[formalizate.gob.do](https://formalizate.gob.do/)**.
+2. **Inscríbela en el RNC**: OFV (Inscripción y Actualización al RNC → Persona Jurídica) o presencial (Administración Local/CAC). Formulario **RC-02** llenado y firmado (sellado no obligatorio) + anexos: copia del **Certificado de Registro Mercantil**, certificado de nombre comercial ONAPI si lo posee, cédula/pasaporte de los accionistas (acta de nacimiento si hay menores) y demás documentos de la ficha oficial (revísala el día del trámite).
+3. La DGII te asigna el **RNC de 9 dígitos** y emite el Acta de Inscripción.
+
+> [!tip] Trucos RNC persona jurídica
+> - Verifica disponibilidad del nombre comercial en ONAPI **antes** de redactar estatutos.
+> - El impuesto de constitución depende del **capital social autorizado**: no lo inflas sin necesidad; la calculadora oficial te da el monto exacto antes de pagar.
+
+Fichas oficiales: [Persona Física](https://dgii.gov.do/servicios/Paginas/det-RNC-IncorporacionRNCPersFisicas.aspx) · [Sociedades SRL/SA/SAS](https://dgii.gov.do/servicios/Paginas/det-RNC-IncorpRNCSociedadesSRL.aspx) · [Formulario de incorporación (portal)](https://www.dgii.gov.do/OFV/RegistroNacionalContribuyentes/Solicitudes/FormularioIncorporacion.aspx) · [Catálogo completo RNC (PDF)](https://dgii.gov.do/servicios/Catlogos%20completos/RNC.pdf?csf=1&e=6pZ2jX) · [Guía RNC (PDF)](https://dgii.gov.do/publicacionesOficiales/bibliotecaVirtual/contribuyentes/rnc/Documents/Guia%202%20-%20(RNC).pdf)
+
 ## 1. Requisitos previos (todo esto ANTES de solicitar)
 
-- [ ] **RNC inscrito y actualizado**, y estar **al día** en obligaciones tributarias (una omisión/deuda frena la solicitud y también la verificación final).
+- [ ] **RNC inscrito y actualizado** (si no lo tienes, §0.5), y estar **al día** en obligaciones tributarias (una omisión/deuda frena la solicitud y también la verificación final).
 - [ ] **Oficina Virtual (OFV)** activa, con dispositivo de seguridad (token, tarjeta de códigos o soft-token): [https://dgii.gov.do/ofv/login.aspx](https://dgii.gov.do/ofv/login.aspx)
 - [ ] **Alta de NCF** (autorización para emitir comprobantes fiscales) vigente.
 - [ ] **Representante/delegado vinculado al RNC** (socio, administrador, accionista, miembro, gestor fiduciario, socio gestor o Usuario Administrador de e-CF) con correo registrado en la DGII; acepta sus roles (Administrador, Firmante, Aprobador Comercial) en el buzón OFV. Instructivo: *Delegaciones de Roles de Facturación Electrónica*.
