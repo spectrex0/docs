@@ -53,4 +53,64 @@ created: 2026-12-10
 4. Revisa `.env` que *realmente* carga el proceso (`echo $DATABASE_URL` disfrazado: solo muestra host/db).
 5. Reinicia TS server del editor y el proceso dev. El 50% de los fantasmas mueren ahí.
 
-Volver al índice → [00 - MOC Backend Frontend](<00 - MOC Backend Frontend.md>)
+## Metodología general de debug (cualquier lenguaje)
+
+### Leer un stack trace
+- El **primer** error del output suele ser el real; los de abajo son cascada.
+- Busca el frame más profundo que sea **tu** código (`at src/...`); lo demás es ruido de librerías.
+- Copia el mensaje exacto a Google sin rutas locales ni datos personales.
+
+### Aislar por capas
+```text
+1. Cliente (navegador, app, script)
+2. Red (DNS, proxy, CORS, firewall, VPN)
+3. API (validación, lógica, permisos)
+4. Base de datos
+5. Entorno (env, versiones, permisos, disco)
+```
+`curl -v` al endpoint exacto separa 2 de 3: si curl funciona y el front no, el problema es CORS/cookies/fetch, no el backend.
+
+### Bisección
+- Comenta la mitad, reproduce, repite hasta aislar la línea.
+- Regresiones: `git bisect start; git bisect bad; git bisect good COMMIT` te señala el commit culpable.
+
+### CORS explicado rápido
+- CORS lo aplica **el navegador**, no el servidor.
+- `Origin: http://localhost:5173` debe estar permitido exacto (no `*` si usas cookies).
+- Con credenciales: `Access-Control-Allow-Credentials: true` **y** origen explícito.
+- Preflight `OPTIONS` debe responder 2xx con `Allow-Methods` y `Allow-Headers`.
+- curl ignora CORS: si curl pasa y el navegador no, es CORS.
+
+### Códigos HTTP
+```text
+400 input inválido     401 no autenticado     403 autenticado sin permiso
+404 no existe          409 conflicto (P2002)  422 validación semántica
+429 rate limit         500 bug del server     502/504 gateway caído
+```
+
+### Logging útil
+- Niveles: `debug` en dev, `info`/`warn` en prod.
+- Nunca loguees contraseñas, tokens ni cookies completas.
+- Un `request-id` por petición hace los logs correlacionables.
+
+### Herramientas
+| Herramienta | Para qué |
+|---|---|
+| `curl -v` + `jq` | Ver exactamente qué viaja |
+| `ss -tulpn` | Quién escucha en qué puerto |
+| `docker logs -f` | Contenedor |
+| Chrome DevTools → Network/Application | Requests y cookies del front |
+| `bun --inspect` / `node --inspect` | Debugger con breakpoints |
+| `tcpdump -i any port 3000` | Paquetes reales |
+| `git bisect` | Cazar regresiones |
+| `strace -p PID` | Syscalls de un proceso (Linux) |
+
+### Checklist cuando "no funciona"
+1. ¿Qué esperaba que pasara? ¿Qué pasó?
+2. ¿Desde cuándo? ¿Qué cambió? (`git log`, `.env`, versiones)
+3. ¿Error visible o silencio total? (silencioso = catch vacío o promesa sin await)
+4. ¿Reproducible en un comando mínimo?
+5. ¿Funciona en otro entorno (curl, otro cliente, otra máquina)?
+6. Revisa disco (`df -h`) y memoria (`free -m`): lleno/sin RAM también rompe cosas.
+
+Volver al índice → [[00 - MOC Backend Frontend]]
