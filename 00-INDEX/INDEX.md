@@ -35,7 +35,7 @@ Punto de entrada principal. Todo el contenido asume **pentesting autorizado, CTF
 - [[02-ENUMERATION/LDAP Active Directory Enumeration|LDAP / Active Directory]]
 - [[02-ENUMERATION/Kerberos Enumeration|Kerberos]]
 - [[02-ENUMERATION/Database Enumeration|Databases]]
-- [[02-ENUMERATION/Servicios Vulnerables y Versiones|Servicios vulnerables y versiones]]
+- [[25-SERVICIOS-VULNERABLES/01 - Tabla Maestra|Servicios vulnerables y versiones]]
 
 ## 03 - Web
 
@@ -43,15 +43,15 @@ Punto de entrada principal. Todo el contenido asume **pentesting autorizado, CTF
 - [[03-WEB/Web Content Discovery|Content Discovery]]
 - [[03-WEB/Virtual Host Enumeration|Virtual Hosts]]
 - [[03-WEB/SQL Injection|SQL Injection]]
-- [[03-WEB/XSS|XSS]]
-- [[03-WEB/CSRF|CSRF]]
-- [[03-WEB/LFI RFI Path Traversal|LFI / RFI / Path Traversal]]
-- [[03-WEB/Command Injection|Command Injection]]
-- [[03-WEB/File Upload|File Upload]]
-- [[03-WEB/SSTI|SSTI]]
+- XSS *(pendiente)*
+- CSRF *(pendiente)*
+- LFI / RFI / Path Traversal *(pendiente)*
+- Command Injection *(pendiente)*
+- File Upload *(pendiente)*
+- SSTI *(pendiente)*
 - [[03-WEB/SSRF|SSRF]]
-- [[03-WEB/XXE|XXE]]
-- [[03-WEB/IDOR|IDOR]]
+- XXE *(pendiente)*
+- IDOR *(pendiente)*
 - [[03-WEB/JWT|JWT]]
 - [[03-WEB/API Testing|API Testing]]
 - [[03-WEB/WordPress|WordPress]]
@@ -59,12 +59,12 @@ Punto de entrada principal. Todo el contenido asume **pentesting autorizado, CTF
 
 ## 04 - Exploits
 
-- [[04-EXPLOITS/Service Exploitation Playbooks|Service Exploitation Playbooks]]
-- [[04-EXPLOITS/Service Version Playbooks|Service Version Playbooks]]
-- [[04-EXPLOITS/Exploit Research|Exploit Research]]
-- [[04-EXPLOITS/Metasploit|Metasploit]]
-- [[04-EXPLOITS/Msfvenom|Msfvenom]]
-- [[04-EXPLOITS/Exploit Safety Checklist|Exploit Safety Checklist]]
+- [[25-SERVICIOS-VULNERABLES/README|Service Exploitation Playbooks]]
+- [[25-SERVICIOS-VULNERABLES/01 - Tabla Maestra|Service Version Playbooks]]
+- [[24-COMANDS/05 - Recon y Enumeracion|Exploit Research / Recon]]
+- [[24-COMANDS/01 - Kali Linux Esencial|Metasploit y herramientas Kali]]
+- [[05-REVERSE-SHELLS/Listeners y Payloads|Msfvenom y payloads]]
+- [[25-SERVICIOS-VULNERABLES/07 - Laboratorios y Verificacion|Exploit Safety Checklist]]
 
 ## 05 - Reverse Shells
 
@@ -123,7 +123,7 @@ Punto de entrada principal. Todo el contenido asume **pentesting autorizado, CTF
 
 ## 11 - Mobile
 
-- [[11-MOBILE/APK REV|APK REV]]
+- [[23-ANDROID-REV/APK-REVERSE-ENG|APK REV (React Native)]]
 - [[11-MOBILE/Android Reverse Engineering|Android Reverse Engineering]]
 - [[11-MOBILE/ADB Commands|ADB Commands]]
 - [[11-MOBILE/Frida Objection|Frida + Objection]]
@@ -155,52 +155,52 @@ Punto de entrada principal. Todo el contenido asume **pentesting autorizado, CTF
 
 ## 14 - Recursos
 
-- [[14-RESOURCES/Vulnerable Services Catalog|Vulnerable Services Catalog]]
-- [[14-RESOURCES/Wordlists|Wordlists]]
-- [[14-RESOURCES/Toolbox|Toolbox]]
+- [[25-SERVICIOS-VULNERABLES/README|Vulnerable Services Catalog]]
+- [[24-COMANDS/05 - Recon y Enumeracion|Wordlists]]
+- [[24-COMANDS/README|Toolbox / Comandos]]
 - [[14-RESOURCES/References|References]]
 
-## 15 - Backend & Frontend (dev stack)
+## 15 - Backend & Frontend (dev stack → carpeta `22-DEVELOPMENT`)
 
-- [[15-BACKEND-FRONTEND/00 - MOC Backend Frontend|00 - MOC Backend Frontend]]
-- [[15-BACKEND-FRONTEND/01 - Bun Runtime|01 - Bun Runtime]]
-- [[15-BACKEND-FRONTEND/02 - TypeScript Esencial|02 - TypeScript Esencial]]
-- [[15-BACKEND-FRONTEND/03 - Elysia.js Backend|03 - Elysia.js Backend]]
-- [[15-BACKEND-FRONTEND/04 - MongoDB y Prisma|04 - MongoDB y Prisma]]
-- [[15-BACKEND-FRONTEND/05 - Frontend React Vite TS|05 - Frontend React Vite TS]]
-- [[15-BACKEND-FRONTEND/06 - Full-Stack Elysia Eden Prisma|06 - Full-Stack Elysia Eden Prisma]]
-- [[15-BACKEND-FRONTEND/07 - Trucos y Comandos|07 - Trucos y Comandos]]
-- [[15-BACKEND-FRONTEND/08 - Errores Comunes y Debug|08 - Errores Comunes y Debug]]
-- [[15-BACKEND-FRONTEND/09 - Testing|09 - Testing]]
-- [[15-BACKEND-FRONTEND/10 - Despliegue y DevOps|10 - Despliegue y DevOps]]
-- [[15-BACKEND-FRONTEND/11 - Seguridad y Produccion|11 - Seguridad y Produccion]]
-- [[15-BACKEND-FRONTEND/12 - Expo Mobile y Reusar el Stack|12 - Expo Mobile y Reusar el Stack]]
-- [[15-BACKEND-FRONTEND/13 - Servicios Gratis sin Tarjeta|13 - Servicios Gratis sin Tarjeta]]
-- [[15-BACKEND-FRONTEND/14 - Mongo Avanzado Jobs y Observabilidad|14 - Mongo Avanzado Jobs y Observabilidad]]
-- [[15-BACKEND-FRONTEND/15 - Arquitectura y Patrones Avanzados|15 - Arquitectura y Patrones Avanzados]]
-- [[15-BACKEND-FRONTEND/16 - Auth Avanzada y Autorizacion|16 - Auth Avanzada y Autorizacion]]
-- [[15-BACKEND-FRONTEND/17 - Rendimiento y Escalado|17 - Rendimiento y Escalado]]
-- [[15-BACKEND-FRONTEND/18 - CICD y Entornos|18 - CICD y Entornos]]
-- [[15-BACKEND-FRONTEND/19 - Observabilidad y Operaciones|19 - Observabilidad y Operaciones]]
-- [[15-BACKEND-FRONTEND/20 - Producto Real Uploads Email y Versionado|20 - Producto Real Uploads Email y Versionado]]
-- [[15-BACKEND-FRONTEND/21 - Sistemas Distribuidos y Resiliencia|21 - Sistemas Distribuidos y Resiliencia]]
-- [[15-BACKEND-FRONTEND/22 - Elysia y Bun Avanzado|22 - Elysia y Bun Avanzado]]
-- [[15-BACKEND-FRONTEND/23 - Frontend Avanzado|23 - Frontend Avanzado]]
-- [[15-BACKEND-FRONTEND/24 - AppSec Practico para Devs|24 - AppSec Practico para Devs]]
-- [[15-BACKEND-FRONTEND/25 - Testing Avanzado y Calidad|25 - Testing Avanzado y Calidad]]
-- [[15-BACKEND-FRONTEND/26 - Proyecto Guiado Capstone|26 - Proyecto Guiado Capstone]]
-- [[15-BACKEND-FRONTEND/27 - Git y Flujo Pro|27 - Git y Flujo Pro]]
-- [[15-BACKEND-FRONTEND/28 - Integraciones y Webhooks|28 - Integraciones y Webhooks]]
-- [[15-BACKEND-FRONTEND/29 - Pasarelas de Pago|29 - Pasarelas de Pago]]
-- [[15-BACKEND-FRONTEND/30 - Verificacion por Codigo y Token|30 - Verificacion por Codigo y Token]]
-- [[15-BACKEND-FRONTEND/31 - Enviadores de Correo y Plantillas|31 - Enviadores de Correo y Plantillas]]
-- [[15-BACKEND-FRONTEND/32 - Integraciones SaaS y APIs Externas|32 - Integraciones SaaS y APIs Externas]]
-- [[15-BACKEND-FRONTEND/33 - Busqueda Mapas Storage y Analytics|33 - Busqueda Mapas Storage y Analytics]]
-- [[15-BACKEND-FRONTEND/34 - IA en tu Stack|34 - IA en tu Stack]]
-- [[15-BACKEND-FRONTEND/35 - SMTP Propio y Relay a Cualquier Dominio|35 - SMTP Propio y Relay a Cualquier Dominio]]
-- [[15-BACKEND-FRONTEND/36 - Bases desde Cero Bun TypeScript Elysia|36 - Bases desde Cero Bun TypeScript Elysia]]
-- [[15-BACKEND-FRONTEND/37 - Bases Mongo Prisma y Frontend|37 - Bases Mongo Prisma y Frontend]]
-- [[15-BACKEND-FRONTEND/38 - Verificacion de Base Sana|38 - Verificacion de Base Sana]]
+- [[22-DEVELOPMENT/00 - MOC Backend Frontend|00 - MOC Backend Frontend]]
+- [[22-DEVELOPMENT/01 - Bun Runtime|01 - Bun Runtime]]
+- [[22-DEVELOPMENT/02 - TypeScript Esencial|02 - TypeScript Esencial]]
+- [[22-DEVELOPMENT/03 - Elysia.js Backend|03 - Elysia.js Backend]]
+- [[22-DEVELOPMENT/04 - MongoDB y Prisma|04 - MongoDB y Prisma]]
+- [[22-DEVELOPMENT/05 - Frontend React Vite TS|05 - Frontend React Vite TS]]
+- [[22-DEVELOPMENT/06 - Full-Stack Elysia Eden Prisma|06 - Full-Stack Elysia Eden Prisma]]
+- [[22-DEVELOPMENT/07 - Trucos y Comandos|07 - Trucos y Comandos]]
+- [[22-DEVELOPMENT/08 - Errores Comunes y Debug|08 - Errores Comunes y Debug]]
+- [[22-DEVELOPMENT/09 - Testing|09 - Testing]]
+- [[22-DEVELOPMENT/10 - Despliegue y DevOps|10 - Despliegue y DevOps]]
+- [[22-DEVELOPMENT/11 - Seguridad y Produccion|11 - Seguridad y Produccion]]
+- [[22-DEVELOPMENT/12 - Expo Mobile y Reusar el Stack|12 - Expo Mobile y Reusar el Stack]]
+- [[22-DEVELOPMENT/13 - Servicios Gratis sin Tarjeta|13 - Servicios Gratis sin Tarjeta]]
+- [[22-DEVELOPMENT/14 - Mongo Avanzado Jobs y Observabilidad|14 - Mongo Avanzado Jobs y Observabilidad]]
+- [[22-DEVELOPMENT/15 - Arquitectura y Patrones Avanzados|15 - Arquitectura y Patrones Avanzados]]
+- [[22-DEVELOPMENT/16 - Auth Avanzada y Autorizacion|16 - Auth Avanzada y Autorizacion]]
+- [[22-DEVELOPMENT/17 - Rendimiento y Escalado|17 - Rendimiento y Escalado]]
+- [[22-DEVELOPMENT/18 - CICD y Entornos|18 - CICD y Entornos]]
+- [[22-DEVELOPMENT/19 - Observabilidad y Operaciones|19 - Observabilidad y Operaciones]]
+- [[22-DEVELOPMENT/20 - Producto Real Uploads Email y Versionado|20 - Producto Real Uploads Email y Versionado]]
+- [[22-DEVELOPMENT/21 - Sistemas Distribuidos y Resiliencia|21 - Sistemas Distribuidos y Resiliencia]]
+- [[22-DEVELOPMENT/22 - Elysia y Bun Avanzado|22 - Elysia y Bun Avanzado]]
+- [[22-DEVELOPMENT/23 - Frontend Avanzado|23 - Frontend Avanzado]]
+- [[22-DEVELOPMENT/24 - AppSec Practico para Devs|24 - AppSec Practico para Devs]]
+- [[22-DEVELOPMENT/25 - Testing Avanzado y Calidad|25 - Testing Avanzado y Calidad]]
+- [[22-DEVELOPMENT/26 - Proyecto Guiado Capstone|26 - Proyecto Guiado Capstone]]
+- [[22-DEVELOPMENT/27 - Git y Flujo Pro|27 - Git y Flujo Pro]]
+- [[22-DEVELOPMENT/28 - Integraciones y Webhooks|28 - Integraciones y Webhooks]]
+- [[22-DEVELOPMENT/29 - Pasarelas de Pago|29 - Pasarelas de Pago]]
+- [[22-DEVELOPMENT/30 - Verificacion por Codigo y Token|30 - Verificacion por Codigo y Token]]
+- [[22-DEVELOPMENT/31 - Enviadores de Correo y Plantillas|31 - Enviadores de Correo y Plantillas]]
+- [[22-DEVELOPMENT/32 - Integraciones SaaS y APIs Externas|32 - Integraciones SaaS y APIs Externas]]
+- [[22-DEVELOPMENT/33 - Busqueda Mapas Storage y Analytics|33 - Busqueda Mapas Storage y Analytics]]
+- [[22-DEVELOPMENT/34 - IA en tu Stack|34 - IA en tu Stack]]
+- [[22-DEVELOPMENT/35 - SMTP Propio y Relay a Cualquier Dominio|35 - SMTP Propio y Relay a Cualquier Dominio]]
+- [[22-DEVELOPMENT/36 - Bases desde Cero Bun TypeScript Elysia|36 - Bases desde Cero Bun TypeScript Elysia]]
+- [[22-DEVELOPMENT/37 - Bases Mongo Prisma y Frontend|37 - Bases Mongo Prisma y Frontend]]
+- [[22-DEVELOPMENT/38 - Verificacion de Base Sana|38 - Verificacion de Base Sana]]
 
 ## 16 - Setup y Servicios (infra + integraciones)
 
@@ -235,6 +235,30 @@ Punto de entrada principal. Todo el contenido asume **pentesting autorizado, CTF
 ## 21 - Red Team
 
 - [[21-RED-TEAM/01 - Phishing Autorizado|01 - Phishing Autorizado]]
+
+## 24 - Comandos (Kali / Arch / Shell / Red / Windows)
+
+- [[24-COMANDS/README|24 - COMANDS (índice + explicación de cada comando)]]
+- [[24-COMANDS/01 - Kali Linux Esencial|01 - Kali Linux Esencial]]
+- [[24-COMANDS/02 - Arch Linux y Pacman|02 - Arch Linux y Pacman]]
+- [[24-COMANDS/03 - Bash Zsh y One-Liners|03 - Bash Zsh y One-Liners]]
+- [[24-COMANDS/04 - Red Networking y Tunneles|04 - Red Networking y Tunneles]]
+- [[24-COMANDS/05 - Recon y Enumeracion|05 - Recon y Enumeración]]
+- [[24-COMANDS/06 - Administracion Linux y Forense|06 - Administración Linux y Forense]]
+- [[24-COMANDS/07 - Docker Git y Productividad|07 - Docker Git y Productividad]]
+- [[24-COMANDS/08 - Contrasenas Hashes y Cracking|08 - Contraseñas, Hashes y Cracking]]
+- [[24-COMANDS/09 - Windows y PowerShell|09 - Windows y PowerShell]]
+
+## 25 - Servicios Vulnerables
+
+- [[25-SERVICIOS-VULNERABLES/README|25 - SERVICIOS VULNERABLES (índice)]]
+- [[25-SERVICIOS-VULNERABLES/01 - Tabla Maestra|01 - Tabla Maestra de Puertos, Versiones y CVEs]]
+- [[25-SERVICIOS-VULNERABLES/02 - FTP SSH Telnet SMTP DNS|02 - FTP, SSH, Telnet, SMTP y DNS]]
+- [[25-SERVICIOS-VULNERABLES/03 - SMB RDP VNC SNMP NFS|03 - SMB, RDP, VNC, SNMP y NFS]]
+- [[25-SERVICIOS-VULNERABLES/04 - Bases de Datos y Cache|04 - Bases de Datos y Cachés]]
+- [[25-SERVICIOS-VULNERABLES/05 - Web Servidores y Aplicaciones|05 - Web, Servidores y Aplicaciones]]
+- [[25-SERVICIOS-VULNERABLES/06 - SSHole CVE-2026-123158 Alpine|06 - SSHole CVE-2026-123158 (Alpine, 300 caracteres)]]
+- [[25-SERVICIOS-VULNERABLES/07 - Laboratorios y Verificacion|07 - Laboratorios y Verificación]]
 
 ## Proyectos no pentesting
 

@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "23-ANDROID-REV/APK-REVERSE-ENG.md",
+                "file": "README.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "APK-REVERSE-ENG"
+              "title": "README"
             }
           }
         ]
@@ -102,7 +102,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "23-ANDROID-REV/APK-REVERSE-ENG.md",
+                "file": "README.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -121,7 +121,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "23-ANDROID-REV/APK-REVERSE-ENG.md",
+                "file": "README.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -164,7 +164,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "23-ANDROID-REV/APK-REVERSE-ENG.md",
+                "file": "README.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -193,33 +193,40 @@
   },
   "active": "89f1f09a7bcf6160",
   "lastOpenFiles": [
-    "README.md",
-    "23-ANDROID-REV/APK-REVERSE-ENG.md",
+    "03-WEB/API Testing.md",
+    "03-WEB/JWT.md",
+    "03-WEB/SSRF.md",
+    "03-WEB/SQL Injection.md",
+    "03-WEB",
+    "06-POST-EXPLOITATION/Post Exploitation Checklist.md",
+    "14-RESOURCES/References.md",
+    "13-REPORTING/Evidence Handling.md",
+    "13-REPORTING/Severity and CVSS.md",
+    "13-REPORTING/Pentest Report Template.md",
+    "13-REPORTING/Finding Template.md",
+    "13-REPORTING",
+    "14-RESOURCES/Secrets Hygiene.md",
+    "14-RESOURCES/Safe Lab Setup.md",
+    "14-RESOURCES",
+    "00-INDEX/Pentest Checklist.md",
+    "00-INDEX/SCOPE-Y-AUTORIZACION.md",
+    "06-POST-EXPLOITATION/Cleanup and Remediation.md",
+    "08-PRIVESC-WINDOWS/Active Directory Privilege Escalation.md",
+    "08-PRIVESC-WINDOWS/AlwaysInstallElevated.md",
+    "08-PRIVESC-WINDOWS/Token Privileges.md",
+    "08-PRIVESC-WINDOWS/DLL Hijacking.md",
+    "08-PRIVESC-WINDOWS/Unquoted Service Paths.md",
+    "08-PRIVESC-WINDOWS/Service Misconfigurations.md",
+    "08-PRIVESC-WINDOWS/Windows Enumeration Commands.md",
+    "08-PRIVESC-WINDOWS/Windows Privilege Escalation Checklist.md",
+    "08-PRIVESC-WINDOWS",
+    "05-REVERSE-SHELLS/Reverse Shells.md",
+    "05-REVERSE-SHELLS/Shell Upgrades.md",
+    "07-PRIVESC-LINUX/Kernel Exploits.md",
+    "07-PRIVESC-LINUX",
+    "25-SERVICIOS-VULNERABLES",
+    "24-COMANDS",
     "23-ANDROID-REV",
-    "12-CTF/Metodologia por Tipo de Reto.md",
-    "22-DEVELOPMENT/README.md",
-    "22-DEVELOPMENT/39 - Ser Emisor Electronico DGII Paso a Paso.md",
-    "22-DEVELOPMENT/38 - Verificacion de Base Sana.md",
-    "22-DEVELOPMENT/37 - Bases Mongo Prisma y Frontend.md",
-    "22-DEVELOPMENT/36 - Bases desde Cero Bun TypeScript Elysia.md",
-    "22-DEVELOPMENT/35 - SMTP Propio y Relay a Cualquier Dominio.md",
-    "22-DEVELOPMENT/34 - IA en tu Stack.md",
-    "22-DEVELOPMENT/33 - Busqueda Mapas Storage y Analytics.md",
-    "22-DEVELOPMENT/32 - Integraciones SaaS y APIs Externas.md",
-    "22-DEVELOPMENT/31 - Enviadores de Correo y Plantillas.md",
-    "22-DEVELOPMENT/30 - Verificacion por Codigo y Token.md",
-    "22-DEVELOPMENT/29 - Pasarelas de Pago.md",
-    "22-DEVELOPMENT/28 - Integraciones y Webhooks.md",
-    "22-DEVELOPMENT/27 - Git y Flujo Pro.md",
-    "22-DEVELOPMENT/26 - Proyecto Guiado Capstone.md",
-    "22-DEVELOPMENT/25 - Testing Avanzado y Calidad.md",
-    "22-DEVELOPMENT/24 - AppSec Practico para Devs.md",
-    "22-DEVELOPMENT/23 - Frontend Avanzado.md",
-    "22-DEVELOPMENT/22 - Elysia y Bun Avanzado.md",
-    "22-DEVELOPMENT/21 - Sistemas Distribuidos y Resiliencia.md",
-    "22-DEVELOPMENT/20 - Producto Real Uploads Email y Versionado.md",
-    "22-DEVELOPMENT/19 - Observabilidad y Operaciones.md",
-    "22-DEVELOPMENT/18 - CICD y Entornos.md",
     "22-DEVELOPMENT",
     "Untitled Folder"
   ]

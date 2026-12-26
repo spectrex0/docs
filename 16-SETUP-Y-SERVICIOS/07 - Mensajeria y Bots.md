@@ -109,7 +109,7 @@ Otras opciones: Vonage, MessageBird, AWS SNS.
 
 ## 5. Email (recordatorio)
 
-Ver notas dedicadas: [[15-BACKEND-FRONTEND/31 - Enviadores de Correo y Plantillas]] y [[15-BACKEND-FRONTEND/35 - SMTP Propio y Relay a Cualquier Dominio]].
+Ver notas dedicadas: [[22-DEVELOPMENT/31 - Enviadores de Correo y Plantillas]] y [[22-DEVELOPMENT/35 - SMTP Propio y Relay a Cualquier Dominio]].
 
 ## 6. Patrón común de notificación
 

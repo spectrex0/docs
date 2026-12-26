@@ -119,4 +119,4 @@ Caddy pide solo el certificado TLS (Let's Encrypt) si el DNS apunta a tu IP.
 - [ ] `https://midominio.com` responde con TLS válido
 - [ ] Backups configurados (ver [[16-SETUP-Y-SERVICIOS/04 - Backups 3-2-1 y Recuperacion]])
 
-Ver también: [[15-BACKEND-FRONTEND/10 - Despliegue y DevOps]] y [[15-BACKEND-FRONTEND/18 - CICD y Entornos]].
+Ver también: [[22-DEVELOPMENT/10 - Despliegue y DevOps]] y [[22-DEVELOPMENT/18 - CICD y Entornos]].
