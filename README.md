@@ -13,7 +13,7 @@
 > Escrita en español, con comandos, trucos, integraciones y ejemplos que corren.
 
 Este repo es la copia navegable en GitHub de la sección
-**`15-BACKEND-FRONTEND`** de la bóveda Obsidian *TOKYO BLUE OPS*
+**`15-BACKEND-FRONTEND`** de la bóveda Obsidian
 (los wikilinks `[[…]]` de Obsidian están convertidos a enlaces Markdown para GitHub).
 
 ---
