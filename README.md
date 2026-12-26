@@ -1,4 +1,4 @@
-# TOKYO BLUE DEVSTACK
+# DOCS and NOTES
 
 ![Bun](https://img.shields.io/badge/Runtime-Bun-000000?style=flat-square)
 ![TypeScript](https://img.shields.io/badge/Language-TypeScript-3178c6?style=flat-square)
