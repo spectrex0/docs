@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "README.md",
+                "file": "23-ANDROID-REV/APK-REVERSE-ENG.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "README"
+              "title": "APK-REVERSE-ENG"
             }
           }
         ]
@@ -82,8 +82,7 @@
               "title": "Bookmarks"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
@@ -103,7 +102,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "README.md",
+                "file": "23-ANDROID-REV/APK-REVERSE-ENG.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -122,7 +121,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "README.md",
+                "file": "23-ANDROID-REV/APK-REVERSE-ENG.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -165,7 +164,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "README.md",
+                "file": "23-ANDROID-REV/APK-REVERSE-ENG.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -194,8 +193,10 @@
   },
   "active": "89f1f09a7bcf6160",
   "lastOpenFiles": [
-    "12-CTF/Metodologia por Tipo de Reto.md",
     "README.md",
+    "23-ANDROID-REV/APK-REVERSE-ENG.md",
+    "23-ANDROID-REV",
+    "12-CTF/Metodologia por Tipo de Reto.md",
     "22-DEVELOPMENT/README.md",
     "22-DEVELOPMENT/39 - Ser Emisor Electronico DGII Paso a Paso.md",
     "22-DEVELOPMENT/38 - Verificacion de Base Sana.md",
@@ -219,7 +220,6 @@
     "22-DEVELOPMENT/20 - Producto Real Uploads Email y Versionado.md",
     "22-DEVELOPMENT/19 - Observabilidad y Operaciones.md",
     "22-DEVELOPMENT/18 - CICD y Entornos.md",
-    "22-DEVELOPMENT/17 - Rendimiento y Escalado.md",
     "22-DEVELOPMENT",
     "Untitled Folder"
   ]
